@@ -175,8 +175,8 @@ find "$W/rootfs/usr/bin" "$W/rootfs/usr/sbin" "$W/rootfs/usr/lib" \
 note "verifying Limine ADR 0015 license files and Linux kernel/modules"
 [ -s "$W/rootfs/usr/share/licenses/limine/LICENSE" ] || die "missing limine LICENSE"
 [ -s "$W/rootfs/usr/share/licenses/limine/3RDPARTY.md" ] || die "missing limine 3RDPARTY.md"
-[ -s "$W/rootfs/boot/vmlinuz-6.16.1-curve" ] || die "missing /boot/vmlinuz-6.16.1-curve"
-[ -f "$W/rootfs/usr/lib/modules/6.16.1/modules.dep" ] || die "missing modules.dep"
+[ -s "$W/rootfs/boot/vmlinuz-7.3.11-curve" ] || die "missing /boot/vmlinuz-7.3.11-curve"
+[ -f "$W/rootfs/usr/lib/modules/7.3.11-curve/modules.dep" ] || die "missing modules.dep"
 
 note "building signed on-ISO core binary repository at /repo/x86_64/"
 ISO_REPO="$W/iso/repo/x86_64"
@@ -421,7 +421,7 @@ oksh -n "$W/initrd/init"
 ls -lh "$W/iso/boot/initramfs-curve.cpio.gz"
 
 note "staging kernel, Limine BIOS/UEFI loaders, limine.conf, and ADR 0015 notices"
-cp "$W/rootfs/boot/vmlinuz-6.16.1-curve" "$W/iso/boot/vmlinuz-6.16.1-curve"
+cp "$W/rootfs/boot/vmlinuz-7.3.11-curve" "$W/iso/boot/vmlinuz-7.3.11-curve"
 cp "$W/rootfs/usr/share/limine/limine-bios.sys" "$W/iso/boot/limine/"
 cp "$W/rootfs/usr/share/limine/limine-bios-cd.bin" "$W/iso/boot/limine/"
 cp "$W/rootfs/usr/share/limine/limine-uefi-cd.bin" "$W/iso/boot/limine/"
@@ -436,7 +436,7 @@ verbose: yes
 
 /Curve Linux (Live, Serial + Console)
     protocol: linux
-    path: boot():/boot/vmlinuz-6.16.1-curve
+    path: boot():/boot/vmlinuz-7.3.11-curve
     module_path: boot():/boot/initramfs-curve.cpio.gz
     cmdline: console=tty0 console=ttyS0,115200n8 loglevel=4
 EOF

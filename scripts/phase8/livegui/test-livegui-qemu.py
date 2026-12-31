@@ -404,9 +404,9 @@ def boot_and_verify(
         log(f"[{mode}] serial root login succeeded")
 
         out = sess.run_cmd("uname -r && grep -w kestrel /proc/filesystems", "KFS")
-        if "6.16.1" not in out or "kestrel" not in out or "__RC=0_KFS__" not in out:
+        if "7.3.11-curve" not in out or "kestrel" not in out or "__RC=0_KFS__" not in out:
             fail(f"[{mode}] kernel/KestrelFS check failed: {out!r}")
-        log(f"[{mode}] Linux 6.16.1 + built-in kestrel filesystem verified")
+        log(f"[{mode}] Linux 7.3.11-curve + built-in kestrel filesystem verified")
 
         # Wait up to 20s for dhcpcd IPv4 lease (10.0.2.15)
         out = sess.run_cmd(

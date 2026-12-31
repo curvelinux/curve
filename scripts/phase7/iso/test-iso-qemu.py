@@ -8,13 +8,13 @@ curve-linux-x86_64.iso via:
   2. UEFI OVMF (edk2-x86_64-code.fd) El Torito CD-ROM boot (-cdrom)
 
 In each boot mode, verifies:
-  - Limine loads Linux 6.16.1 + initramfs
+  - Limine loads Linux 7.3.11-curve + initramfs
   - Initramfs mounts the ISO 9660 volume, unpacks the core-only rootfs onto
     tmpfs, and switches root to /sbin/init (runit)
   - runit stage-1 and mdevd coldplug succeed, and curio getty/login prompt
     appears on ttyS0
   - Interactive login as root (password: curvelive) works
-  - `uname -r` reports 6.16.1
+  - `uname -r` reports 7.3.11-curve
   - `repoc -Q` lists core packages (including linux, limine, lovelibc, curio,
     oksh, runit, runit-curve, mdevd, plugd, repoc) and ZERO rev packages
   - `mount` shows tmpfs on / and iso9660 on /media/iso (plus /proc, /sys, /dev)
@@ -156,9 +156,9 @@ def boot_and_verify(iso_path: str, mode: str, log_path: str, ovmf_code: str, ovm
         log(f"[{mode}] root login succeeded!")
 
         out = sess.run_cmd("uname -r", "UNAME")
-        if "6.16.1" not in out or "__RC=0_UNAME__" not in out:
+        if "7.3.11-curve" not in out or "__RC=0_UNAME__" not in out:
             fail(f"[{mode}] uname -r check failed: {out!r}")
-        log(f"[{mode}] uname -r verified: 6.16.1")
+        log(f"[{mode}] uname -r verified: 7.3.11-curve")
 
         out = sess.run_cmd("repoc -Q", "REPOCQ")
         if "__RC=0_REPOCQ__" not in out:
