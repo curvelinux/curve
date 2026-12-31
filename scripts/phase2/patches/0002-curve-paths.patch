@@ -1,0 +1,78 @@
+SPDX-License-Identifier: 0BSD
+
+diff3, sdiff, zgrep, gzexe: find the Curve tools
+
+These programs name other programs by absolute path in /usr/bin, where the
+FreeBSD layout has them.  In Curve the programs are in /opt/curve/bin (and
+in /usr/bin only as links after the GNU packages are removed), so:
+
+ - diff3 and sdiff run /opt/curve/bin/diff, not /usr/bin/diff;
+ - zgrep runs /opt/curve/bin/zcat for .gz and .Z files;
+ - gzexe writes self-extracting scripts that call basename, mktemp, tail,
+   chmod, rm and echo through PATH (they pointed at /usr/bin and /bin) and
+   gzip as /opt/curve/bin/gzip.
+
+Before: diff3 and sdiff failed once GNU diffutils was removed.
+
+--- a/src.freebsd/diffutils/diff3/diff3.c
++++ b/src.freebsd/diffutils/diff3/diff3.c
+@@ -172,7 +172,7 @@
+ 	VERSION_OPT
+ };
+ 
+-#define DIFF_PATH "/usr/bin/diff"
++#define DIFF_PATH "/opt/curve/bin/diff"
+ 
+ #define OPTIONS "3aAeEiL:mTxX"
+ static struct option longopts[] = {
+--- a/src.freebsd/diffutils/sdiff/sdiff.c
++++ b/src.freebsd/diffutils/sdiff/sdiff.c
+@@ -27,7 +27,7 @@
+ 
+ #include "extern.h"
+ 
+-static char diff_path[] = "/usr/bin/diff";
++static char diff_path[] = "/opt/curve/bin/diff";
+ 
+ #define WIDTH 126
+ /*
+--- a/src.freebsd/grep/zgrep.sh
++++ b/src.freebsd/grep/zgrep.sh
+@@ -54,7 +54,7 @@
+ 	cattool="/usr/bin/bzcat"
+ 	;;
+ z*)
+-	cattool="/usr/bin/zcat"
++	cattool="/opt/curve/bin/zcat"
+ 	;;
+ xz*)
+ 	cattool="/usr/bin/xzcat"
+--- a/src.freebsd/gzip/gzexe
++++ b/src.freebsd/gzip/gzexe
+@@ -34,18 +34,18 @@
+ 		lines=$lines
+ 	EOF
+ 	cat <<- 'EOF'
+-		prog=`/usr/bin/basename "$0"`
+-		tmp=`/usr/bin/mktemp -d /tmp/gzexeXXXXXXXXXX` || {
+-			/bin/echo "$prog: cannot create tmp dir"; exit 1
++		prog=`basename "$0"`
++		tmp=`mktemp -d /tmp/gzexeXXXXXXXXXX` || {
++			echo "$prog: cannot create tmp dir"; exit 1
+ 		}
+-		trap '/bin/rm -rf "$tmp"' 0
+-		if /usr/bin/tail +$lines "$0" |
+-		    /usr/bin/gzip -dc > "$tmp/$prog" 2> /dev/null; then
+-			/bin/chmod u+x "$tmp/$prog"
++		trap 'rm -rf "$tmp"' 0
++		if tail +$lines "$0" |
++		    /opt/curve/bin/gzip -dc > "$tmp/$prog" 2> /dev/null; then
++			chmod u+x "$tmp/$prog"
+ 			"$tmp/$prog" ${1+"$@"}
+ 			ret=$?
+ 		else
+-			/bin/echo "$prog: cannot decompress $0"
++			echo "$prog: cannot decompress $0"
+ 			ret=1
+ 		fi
+ 		exit $ret

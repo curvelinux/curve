@@ -1,0 +1,134 @@
+/usr/bin/sed
+/usr/share/doc/sed-4.9/sed.html
+/usr/share/info/dir
+/usr/share/info/sed.info
+/usr/share/locale/af/LC_MESSAGES/sed.mo
+/usr/share/locale/ast/LC_MESSAGES/sed.mo
+/usr/share/locale/bg/LC_MESSAGES/sed.mo
+/usr/share/locale/ca/LC_MESSAGES/sed.mo
+/usr/share/locale/cs/LC_MESSAGES/sed.mo
+/usr/share/locale/da/LC_MESSAGES/sed.mo
+/usr/share/locale/de/LC_MESSAGES/sed.mo
+/usr/share/locale/el/LC_MESSAGES/sed.mo
+/usr/share/locale/eo/LC_MESSAGES/sed.mo
+/usr/share/locale/es/LC_MESSAGES/sed.mo
+/usr/share/locale/et/LC_MESSAGES/sed.mo
+/usr/share/locale/eu/LC_MESSAGES/sed.mo
+/usr/share/locale/fi/LC_MESSAGES/sed.mo
+/usr/share/locale/fr/LC_MESSAGES/sed.mo
+/usr/share/locale/ga/LC_MESSAGES/sed.mo
+/usr/share/locale/gl/LC_MESSAGES/sed.mo
+/usr/share/locale/he/LC_MESSAGES/sed.mo
+/usr/share/locale/hr/LC_MESSAGES/sed.mo
+/usr/share/locale/hu/LC_MESSAGES/sed.mo
+/usr/share/locale/id/LC_MESSAGES/sed.mo
+/usr/share/locale/it/LC_MESSAGES/sed.mo
+/usr/share/locale/ja/LC_MESSAGES/sed.mo
+/usr/share/locale/ka/LC_MESSAGES/sed.mo
+/usr/share/locale/ko/LC_MESSAGES/sed.mo
+/usr/share/locale/nb/LC_MESSAGES/sed.mo
+/usr/share/locale/nl/LC_MESSAGES/sed.mo
+/usr/share/locale/pl/LC_MESSAGES/sed.mo
+/usr/share/locale/pt/LC_MESSAGES/sed.mo
+/usr/share/locale/pt_BR/LC_MESSAGES/sed.mo
+/usr/share/locale/ro/LC_MESSAGES/sed.mo
+/usr/share/locale/ru/LC_MESSAGES/sed.mo
+/usr/share/locale/sk/LC_MESSAGES/sed.mo
+/usr/share/locale/sl/LC_MESSAGES/sed.mo
+/usr/share/locale/sr/LC_MESSAGES/sed.mo
+/usr/share/locale/sv/LC_MESSAGES/sed.mo
+/usr/share/locale/tr/LC_MESSAGES/sed.mo
+/usr/share/locale/uk/LC_MESSAGES/sed.mo
+/usr/share/locale/vi/LC_MESSAGES/sed.mo
+/usr/share/locale/zh_CN/LC_MESSAGES/sed.mo
+/usr/share/locale/zh_TW/LC_MESSAGES/sed.mo
+/usr/share/man/man1/sed.1
+d /usr
+d /usr/bin
+d /usr/share
+d /usr/share/doc
+d /usr/share/doc/sed-4.9
+d /usr/share/info
+d /usr/share/locale
+d /usr/share/locale/af
+d /usr/share/locale/af/LC_MESSAGES
+d /usr/share/locale/ast
+d /usr/share/locale/ast/LC_MESSAGES
+d /usr/share/locale/bg
+d /usr/share/locale/bg/LC_MESSAGES
+d /usr/share/locale/ca
+d /usr/share/locale/ca/LC_MESSAGES
+d /usr/share/locale/cs
+d /usr/share/locale/cs/LC_MESSAGES
+d /usr/share/locale/da
+d /usr/share/locale/da/LC_MESSAGES
+d /usr/share/locale/de
+d /usr/share/locale/de/LC_MESSAGES
+d /usr/share/locale/el
+d /usr/share/locale/el/LC_MESSAGES
+d /usr/share/locale/eo
+d /usr/share/locale/eo/LC_MESSAGES
+d /usr/share/locale/es
+d /usr/share/locale/es/LC_MESSAGES
+d /usr/share/locale/et
+d /usr/share/locale/et/LC_MESSAGES
+d /usr/share/locale/eu
+d /usr/share/locale/eu/LC_MESSAGES
+d /usr/share/locale/fi
+d /usr/share/locale/fi/LC_MESSAGES
+d /usr/share/locale/fr
+d /usr/share/locale/fr/LC_MESSAGES
+d /usr/share/locale/ga
+d /usr/share/locale/ga/LC_MESSAGES
+d /usr/share/locale/gl
+d /usr/share/locale/gl/LC_MESSAGES
+d /usr/share/locale/he
+d /usr/share/locale/he/LC_MESSAGES
+d /usr/share/locale/hr
+d /usr/share/locale/hr/LC_MESSAGES
+d /usr/share/locale/hu
+d /usr/share/locale/hu/LC_MESSAGES
+d /usr/share/locale/id
+d /usr/share/locale/id/LC_MESSAGES
+d /usr/share/locale/it
+d /usr/share/locale/it/LC_MESSAGES
+d /usr/share/locale/ja
+d /usr/share/locale/ja/LC_MESSAGES
+d /usr/share/locale/ka
+d /usr/share/locale/ka/LC_MESSAGES
+d /usr/share/locale/ko
+d /usr/share/locale/ko/LC_MESSAGES
+d /usr/share/locale/nb
+d /usr/share/locale/nb/LC_MESSAGES
+d /usr/share/locale/nl
+d /usr/share/locale/nl/LC_MESSAGES
+d /usr/share/locale/pl
+d /usr/share/locale/pl/LC_MESSAGES
+d /usr/share/locale/pt
+d /usr/share/locale/pt/LC_MESSAGES
+d /usr/share/locale/pt_BR
+d /usr/share/locale/pt_BR/LC_MESSAGES
+d /usr/share/locale/ro
+d /usr/share/locale/ro/LC_MESSAGES
+d /usr/share/locale/ru
+d /usr/share/locale/ru/LC_MESSAGES
+d /usr/share/locale/sk
+d /usr/share/locale/sk/LC_MESSAGES
+d /usr/share/locale/sl
+d /usr/share/locale/sl/LC_MESSAGES
+d /usr/share/locale/sr
+d /usr/share/locale/sr/LC_MESSAGES
+d /usr/share/locale/sv
+d /usr/share/locale/sv/LC_MESSAGES
+d /usr/share/locale/tr
+d /usr/share/locale/tr/LC_MESSAGES
+d /usr/share/locale/uk
+d /usr/share/locale/uk/LC_MESSAGES
+d /usr/share/locale/vi
+d /usr/share/locale/vi/LC_MESSAGES
+d /usr/share/locale/zh_CN
+d /usr/share/locale/zh_CN/LC_MESSAGES
+d /usr/share/locale/zh_TW
+d /usr/share/locale/zh_TW/LC_MESSAGES
+d /usr/share/man
+d /usr/share/man/man1

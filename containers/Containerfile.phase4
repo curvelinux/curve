@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Phase 4: oksh replaces bash as /bin/sh, then bash is removed.  Build
+# context: the directory written by scripts/phase4/make-context.sh.  Driver:
+# scripts/phase4/build-images.sh.
+#
+#   --target shadow    localhost/curve/base:phase4-shadow
+#                      oksh is /bin/sh (/usr/bin/sh is a link to
+#                      /opt/curve/bin/sh); bash is still installed
+#   (default)          localhost/curve/base:phase4
+#                      bash removed; the glibc scripts run by /bin/sh
+
+ARG BASE=localhost/curve/base:phase3
+
+# Compile oksh; nothing from this stage except /stage is kept.
+FROM ${BASE} AS build
+COPY src/ /src/
+COPY phase4/build-tools.sh phase4/sources.list phase4/curio.rev /phase4/
+COPY phase4/patches/ /phase4/patches/
+ARG JOBS=8
+RUN JOBS=${JOBS} nice -n 19 sh /phase4/build-tools.sh
+
+# Shadow pass image.  /usr/bin/sh is replaced by a link to oksh with one
+# rename(2); bash stays at /usr/bin/bash.
+FROM ${BASE} AS shadow
+RUN rm -f /usr/lib/libudev.so.1.* /usr/lib/libudev.so.1 /usr/lib/libudev.so
+COPY --from=build /stage/ /
+RUN ldconfig \
+	&& ln -s ../../opt/curve/bin/sh /usr/bin/.sh.phase4 \
+	&& mv -f /usr/bin/.sh.phase4 /usr/bin/sh \
+	&& makewhatis /usr/share/man /opt/curve/share/man
+
+# Removal pass image.
+FROM shadow AS removal
+COPY phase4/remove-bash.sh phase4/remove-init.sh /phase4/
+COPY phase4/manifests/ /phase4/manifests/
+RUN sh /phase4/remove-bash.sh && sh /phase4/remove-init.sh && rm -rf /phase4

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Files with a "#!" line that tests/shebang-scan.py would report and that are
+# known.  They are reported as "allowed".
+#
+# Data that starts with "#!/bin/bash" and is not a script: test data of the
+# Python test suite (zip archives with a shell header, run by test_zipfile with
+# bash) and an example script of util-linux in its documentation directory.
+/usr/lib/python3.13/test/archivetestdata/exe_with_z64
+/usr/lib/python3.13/test/archivetestdata/exe_with_zip
+/usr/lib/python3.13/test/archivetestdata/header.sh
+/usr/share/doc/util-linux-2.41.1/getopt-example.bash
+#
+# Executable files whose interpreter was not in the image before Phase 4 and is
+# not bash: python (the image has python3 only), csh and gawk (the GNU gawk was
+# removed in Phase 3).  They need no change for the removal of bash.
+/usr/lib/python3.13/encodings/rot_13.py
+/usr/share/vim/vim91/tools/demoserver.py
+/usr/share/vim/vim91/tools/vim132
+/usr/share/vim/vim91/tools/mve.awk

@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+id > /run/dropper.id
+chmod 666 /run/dropper.id
+exec chpst -u nobody:nogroup sh -c 'id >> /run/dropper.id; exec sleep 100000'

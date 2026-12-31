@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Files of other packages whose interpreter is /bin/bash, that are not run by
+# anything in the image, and that are removed with bash (remove-bash.sh).
+# The four glibc scripts are not here: their shebang is changed instead.
+#
+# e2fsprogs, online metadata check (needs LVM, which the image does not have;
+# the e2fsprogs package is an open scope item):
+/usr/sbin/e2scrub
+/usr/sbin/e2scrub_all
+/usr/share/man/man8/e2scrub.8
+/usr/share/man/man8/e2scrub_all.8
+# its udev rule (it only hides LVM snapshots named *.e2scrub from /dev/disk):
+/usr/lib/udev/rules.d/96-e2scrub.rules
+# man-pages, tools for maintainers of the manual pages:
+/usr/bin/mansect
+/usr/bin/pdfman
+/usr/bin/diffman-git
+/usr/share/man/man1/mansect.1
+/usr/share/man/man1/pdfman.1
+/usr/share/man/man1/diffman-git.1
+# udev-lfs helper that no rule runs; the udev package goes in the init work:
+/usr/lib/udev/init-net-rules.sh

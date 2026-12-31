@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Pinned source archives for curve/kernel-build (ADR 0023): name, SHA-256,
+# upstream origin, SPDX license.
+byacc-20260126.tgz b618c5fb44c2f5f048843db90f7d1b24f78f47b07913c8c7ba8c942d3eb24b00 https://invisible-mirror.net/archives/byacc/byacc-20260126.tgz LicenseRef-public-domain
+om4-db1c369dac8768fbbe26000614e27a42b08c8f56.tar.gz f400667062d160ed6ccc728d07000a351944d957160725581fc80d65e17653b3 https://github.com/ibara/m4/archive/db1c369dac8768fbbe26000614e27a42b08c8f56.tar.gz ISC,BSD-2-Clause,BSD-3-Clause
+elftoolchain-f7e9afc6f9ad0d84ea73b4659c5d6d13275d2306.tar.gz 3d9e0513af4b7cb8ac7944d98057b8d61fcc4ff326b030a7b06006c0abb7922c https://github.com/elftoolchain/elftoolchain/archive/f7e9afc6f9ad0d84ea73b4659c5d6d13275d2306.tar.gz BSD-2-Clause,BSD-3-Clause
+kmod-34.2.tar.xz 5a5d5073070cc7e0c7a7a3c6ec2a0e1780850c8b47b3e3892226b93ffcb9cb54 https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz GPL-2.0-or-later

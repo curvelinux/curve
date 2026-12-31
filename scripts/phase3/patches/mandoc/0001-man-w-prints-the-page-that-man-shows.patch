@@ -1,0 +1,66 @@
+SPDX-License-Identifier: ISC
+
+This patch changes mandoc 1.14.6, which is licensed under the ISC license.
+The patch is licensed under the same terms (SPDX-License-Identifier: ISC).
+Apply with "patch -p1" in the top directory of the mandoc-1.14.6 sources.
+
+man: -w without -a prints the page that "man NAME" shows
+
+man NAME stops at the first manpath tree that has a match and then picks the
+best section among the matches of that tree. man -w NAME searched every tree
+and printed every match, in section order, so the first line was not the page
+that man NAME displays (for sysctl, the system call page of section 2 came
+before the curio page of section 8). With this change -w behaves like the
+default mode, and -a -w still prints every match.
+
+The change adds a flag for -a, makes the search stop after the first tree
+that matches when -w is given without -a, and keeps only the best match of
+that tree, as the default mode does.
+
+--- a/main.c
++++ b/main.c
+@@ -143,6 +143,7 @@
+ 	size_t		 i, ib, ssz;
+ 	int		 options;	/* Parser options. */
+ 	int		 show_usage;	/* Invalid argument: give up. */
++	int		 want_all;	/* -a was given. */
+ 	int		 prio, best_prio;
+ 	int		 startdir;
+ 	int		 c;
+@@ -212,6 +213,7 @@
+ 	outst.use_pager = 1;
+ 
+ 	show_usage = 0;
++	want_all = 0;
+ 	outmode = OUTMODE_DEF;
+ 
+ 	while ((c = getopt(argc, argv,
+@@ -223,6 +225,7 @@
+ 		switch (c) {
+ 		case 'a':
+ 			outmode = OUTMODE_ALL;
++			want_all = 1;
+ 			break;
+ 		case 'C':
+ 			conf_file = optarg;
+@@ -437,7 +440,8 @@
+ 		if (search.arch == NULL)
+ 			search.arch = MACHINE;
+ #endif
+-		if (outmode == OUTMODE_ONE)
++		if (outmode == OUTMODE_ONE ||
++		    (outmode == OUTMODE_FLN && !want_all))
+ 			search.firstmatch = 1;
+ 	}
+ 
+@@ -510,7 +514,9 @@
+ 				resn->ipath = SIZE_MAX;
+ 				resn->form = FORM_SRC;
+ 			}
+-			if (outmode != OUTMODE_ONE || resnsz == 1) {
++			if ((outmode != OUTMODE_ONE &&
++			    (outmode != OUTMODE_FLN || want_all)) ||
++			    resnsz == 1) {
+ 				res = mandoc_reallocarray(res,
+ 				    ressz + resnsz, sizeof(*res));
+ 				memcpy(res + ressz, resn,

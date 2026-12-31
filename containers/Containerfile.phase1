@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Phase 1: texinfo, gettext tools, groff, man-db and which are replaced by
+# texforge, msgc, mandoc and curio.  Build context: the directory written by
+# scripts/phase1/make-context.sh.  Driver: scripts/phase1/build-images.sh.
+#
+#   --target shadow    localhost/curve/base:phase1-shadow
+#                      Phase 1 tools first in PATH, GNU tools still installed
+#   (default)          localhost/curve/base:phase1
+#                      GNU texinfo, gettext tools, groff and man-db removed
+
+ARG BASE=localhost/curve/base:phase0
+
+# Compile the tools; nothing from this stage except /stage is kept.
+FROM ${BASE} AS build
+COPY src/ /src/
+COPY phase1/build-tools.sh /phase1/build-tools.sh
+ARG JOBS=8
+RUN JOBS=${JOBS} nice -n 19 sh /phase1/build-tools.sh
+
+# Shadow pass image.
+FROM ${BASE} AS shadow
+COPY --from=build /stage/ /
+ENV PATH=/opt/curve/bin:/usr/bin:/usr/sbin
+# Index the system man pages for apropos and whatis.
+RUN makewhatis /usr/share/man /opt/curve/share/man
+
+# Removal pass image.
+FROM shadow AS removal
+COPY phase1/remove-gnu.sh /phase1/remove-gnu.sh
+COPY phase1/manifests/ /phase1/manifests/
+RUN sh /phase1/remove-gnu.sh && rm -rf /phase1

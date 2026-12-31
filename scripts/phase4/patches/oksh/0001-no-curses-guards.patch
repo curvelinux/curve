@@ -1,0 +1,52 @@
+SPDX-License-Identifier: CC-PDDC
+
+This patch changes oksh 7.9. The files it changes (emacs.c, vi.c, var.c) are
+in the public domain (see LEGAL in the oksh tree, which names the exceptions;
+none of them is touched). The patch is dedicated to the public domain on the
+same terms. Apply with "patch -p1" in the top directory of the oksh-7.9
+sources.
+
+Guard the curses code with NO_CURSES as well as SMALL
+
+./configure --disable-curses defines NO_CURSES and leaves out the curses
+headers, but three blocks that use cur_term, clear_screen, tputs, setupterm
+and del_curterm are guarded by SMALL only, so the build fails. The guard at
+the top of emacs.c, vi.c and var.c already reads
+"!defined(SMALL) && !defined(NO_CURSES)". The three blocks get the same guard:
+x_redraw() in emacs.c, do_clear_screen() in vi.c and initcurses() in var.c.
+Without curses the shell clears the screen with a newline, as it does when
+SMALL is defined.
+
+--- a/emacs.c
++++ b/emacs.c
+@@ -1040,7 +1040,7 @@
+ 	x_adj_ok = 0;
+ 	if (limit == -2) {
+ 		int cleared = 0;
+-#ifndef SMALL
++#if !defined(SMALL) && !defined(NO_CURSES)
+ 		if (cur_term == NULL && Flag(FTALKING))
+ 			initcurses();
+ 		if (cur_term != NULL && clear_screen != NULL) {
+--- a/vi.c
++++ b/vi.c
+@@ -1747,7 +1747,7 @@
+ {
+ 	int neednl = 1;
+ 
+-#ifndef SMALL
++#if !defined(SMALL) && !defined(NO_CURSES)
+ 	if (cur_term == NULL && Flag(FTALKING))
+ 		initcurses();
+ 	if (cur_term != NULL && clear_screen != NULL) {
+--- a/var.c
++++ b/var.c
+@@ -1239,7 +1239,7 @@
+ 	}
+ }
+ 
+-#ifndef SMALL
++#if !defined(SMALL) && !defined(NO_CURSES)
+ void
+ initcurses(void)
+ {

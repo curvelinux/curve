@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Phase 5: permissive build tools (byacc, om4, flex, samurai, slibtool, bmake,
+# elftoolchain libelf, cmake) and self-hosted LLVM 23.1.7 (libunwind, libc++,
+# compiler-rt, lld, clang, llvm) replace GNU bison, gettext libraries, GNU m4,
+# C++ ninja, GNU libtool, GNU make, elfutils libelf, GNU binutils, GCC, gmp,
+# mpfr, mpc and gperf (ADR 0012, ADR 0023, ADR 0024, ADR 0042, ADR 0043).
+#
+# Build context: written by scripts/phase5/make-context.sh.
+# Driver: scripts/phase5/build-images.sh.
+#
+#   --target shadow    localhost/curve/base:phase5-shadow
+#                      Phase 5 tools active first in PATH (/opt/curve/bin);
+#                      GNU toolchain binaries remain at /usr/bin for tripwires
+#   (default)          localhost/curve/base:phase5
+#                      All 13 copyleft build/toolchain packages removed and
+#                      canonical /usr/bin and /usr/lib compatibility links live
+
+ARG BASE=localhost/curve/base:phase4
+
+FROM ${BASE} AS build
+COPY src/ /src/
+COPY phase5/build-tools.sh phase5/sources.list /phase5/
+ARG JOBS=8
+RUN JOBS=${JOBS} nice -n 19 sh /phase5/build-tools.sh
+
+FROM ${BASE} AS shadow
+RUN rm -rf \
+	/usr/lib/libelf.so /usr/lib/libelf.so.* /usr/lib/libelf-*.so \
+	/usr/include/libelf.h /usr/include/gelf.h /usr/include/nlist.h \
+	/usr/include/elfutils /usr/lib/pkgconfig/libelf.pc \
+	/usr/lib/libfl.so /usr/lib/libfl.so.*
+COPY --from=build /stage-shadow/ /
+RUN ldconfig && makewhatis /usr/share/man /opt/curve/share/man
+
+FROM shadow AS removal
+COPY phase5/remove-gnu.sh /phase5/
+COPY phase5/manifests/ /phase5/manifests/
+COPY --from=build /stage-links/ /stage-links/
+RUN sh /phase5/remove-gnu.sh && rm -rf /phase5 /stage-links

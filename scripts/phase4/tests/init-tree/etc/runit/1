@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+# Test fixture of scripts/phase4/run-init.sh; not the init scripts of Curve.
+# Stage 1 (test tree): one-shot setup, then allow stage 2.
+mkdir -p /run/runit /etc/service
+echo "stage1: sh=$(readlink -f /bin/sh) $SH_VERSION" > /run/runit/stage1.log
+touch /etc/runit/stopit
+chmod 0 /etc/runit/stopit

@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Command names wrapped by mkwrappers.sh during the Phase 1 stress builds:
+# the Phase 1 tools, the GNU tools they replace, and the GNU tools that have
+# no replacement.  Names that are missing in the image are skipped, so the
+# same list serves the shadow pass and the removal pass.
+
+# texinfo
+makeinfo
+texi2any
+install-info
+info
+infokey
+texindex
+texi2dvi
+texi2pdf
+pdftexi2dvi
+pod2texi
+help2man
+
+# gettext
+msgfmt
+msgmerge
+xgettext
+msginit
+msgcat
+msgunfmt
+msgattrib
+msgcmp
+msgcomm
+msgconv
+msgen
+msgexec
+msgfilter
+msggrep
+msguniq
+gettext
+ngettext
+envsubst
+recode-sr-latin
+gettextize
+autopoint
+
+# groff and man-db
+groff
+troff
+nroff
+tbl
+eqn
+neqn
+pic
+refer
+soelim
+preconv
+grotty
+grops
+gropdf
+man
+apropos
+whatis
+manpath
+mandb
+lexgrog
+catman
+mandoc
+demandoc
+makewhatis
+
+# other
+which
+curio
+debugedit
+file
+pkgconf
+pkg-config

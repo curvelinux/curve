@@ -1,0 +1,71 @@
+SPDX-License-Identifier: CC-PDDC
+
+This patch changes oksh 7.9. The file it changes (main.c) is in the public
+domain (see LEGAL in the oksh tree). The patch is dedicated to the public
+domain on the same terms. Apply with "patch -p1" in the top directory of the
+oksh-7.9 sources.
+
+Use the real user and group ids when the effective ids differ and -p is absent
+
+A shell that starts with an effective user or group id different from its real
+id (a program that called seteuid(), or a set-user-id program that runs
+system()) behaves differently from the shells that /bin/sh usually is. bash,
+dash and the FreeBSD sh set the effective ids to the real ids unless -p is
+given; oksh keeps the effective ids and turns on privileged mode (the OpenBSD
+rule: no $ENV, /etc/suid_profile read), and only "set +p" makes the real ids
+equal to the effective ones, the other way round.
+
+Two consequences matter for a system whose /bin/sh is oksh:
+
+* A set-user-id program that starts "/bin/sh -c" through system() or popen()
+  (su, login, newgrp and others call /bin/sh) ran the command with the
+  effective id, which is the privileged one; with bash it runs with the real,
+  unprivileged id.
+* The libarchive test suite drops privileges with seteuid() only and relies
+  on its children (started with /bin/sh -c) to have root again as real and
+  effective user. Under oksh they ran as the effective user "nobody" with real
+  user root, and bsdtar_test failed test_option_acls (the archive written with
+  --acls had no ACL entries).
+
+With this change, when the real and the effective ids differ and -p was not
+given on the command line, oksh sets the real, effective and saved ids to the
+real ids (the group first, with setgroups when it is still root) and leaves
+privileged mode off. With -p nothing changes. A shell whose effective ids equal
+its real ids is not affected.
+--- a/main.c
++++ b/main.c
+@@ -336,8 +336,12 @@
+ 		}
+ 	}
+ 
+-	/* Set this before parsing arguments */
+-	Flag(FPRIVILEGED) = getuid() != ksheuid || getgid() != getegid();
++	/* Set this before parsing arguments: -p on the command line asks to
++	 * keep the effective ids.  Without it, a shell whose effective ids
++	 * differ from its real ids gives them up below, as bash, dash and
++	 * the FreeBSD sh do.
++	 */
++	Flag(FPRIVILEGED) = 0;
+ 
+ 	/* this to note if monitor is set on command line (see below) */
+ 	Flag(FMONITOR) = 127;
+@@ -345,6 +349,19 @@
+ 	if (argi < 0)
+ 		exit(1);
+ 
++	/* Effective ids that differ from the real ids and no -p: use the real
++	 * ids (setgid and setgroups before setuid, while still allowed).
++	 */
++	if (!Flag(FPRIVILEGED) && (getuid() != ksheuid || getgid() != getegid())) {
++		gid_t gid = getgid();
++
++		setresgid(gid, gid, gid);
++		if (ksheuid == 0)
++			setgroups(1, &gid);
++		setresuid(getuid(), getuid(), getuid());
++		ksheuid = geteuid();
++	}
++
+ 	if (Flag(FCOMMAND)) {
+ 		s = pushs(SSTRING, ATEMP);
+ 		if (!(s->start = s->str = argv[argi++]))

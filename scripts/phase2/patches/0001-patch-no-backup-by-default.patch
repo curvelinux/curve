@@ -1,0 +1,69 @@
+SPDX-License-Identifier: 0BSD
+
+patch: no backup files unless -b is given
+
+The FreeBSD patch makes a backup of every file it changes (the ".orig"
+file) unless the POSIX mode is on; its manual says -b "is currently the
+default".  GNU patch makes none without -b, and so does this change.
+Builds that apply patches and then compare or package a tree would pick up
+the extra files.  With -b, -V, PATCH_VERSION_CONTROL and VERSION_CONTROL
+choose the kind of backup (numbered, existing, simple, none); without -b
+they have no effect, as with GNU patch.  An explicit suffix (-z, or -b
+with an argument) asks for the simple kind.
+
+Reproducer: patch -p1 < p in a tree.  Expected: no *.orig file.  Before:
+one for every patched file.
+
+--- a/src.freebsd/patch/patch.c
++++ b/src.freebsd/patch/patch.c
+@@ -108,6 +108,10 @@
+ /* true if -E was specified on command line.  */
+ static bool	remove_empty_files = false;
+ 
++/* Curve: -b was given; an explicit backup suffix (-z or -b SUFFIX) was given. */
++static bool	backup_wanted = false;
++static bool	suffix_given = false;
++
+ /* true if -R was specified on command line.  */
+ static bool	reverse_flag_specified = false;
+ 
+@@ -210,9 +214,19 @@
+ 	if (!Vflag) {
+ 		if ((v = getenv("PATCH_VERSION_CONTROL")) == NULL)
+ 			v = getenv("VERSION_CONTROL");
+-		if (v != NULL || !posix)
+-			backup_type = get_version(v);	/* OK to pass NULL. */
++		backup_type = get_version(v);	/* OK to pass NULL. */
+ 	}
++	/*
++	 * Curve: like GNU patch, make a backup only when -b is given, so that
++	 * a tree that is patched holds no .orig files.  -V, PATCH_VERSION_CONTROL
++	 * and VERSION_CONTROL then choose the kind of backup (default: numbered
++	 * if numbered backups exist, else simple), and an explicit suffix (-z)
++	 * asks for simple backups.  --posix and POSIXLY_CORRECT change nothing.
++	 */
++	if (!backup_wanted)
++		backup_type = none;
++	else if (suffix_given && backup_type != none)
++		backup_type = simple;
+ 
+ 	/* make sure we clean up /tmp in case of disaster */
+ 	set_signals(0);
+@@ -569,8 +583,7 @@
+ 	while ((ch = getopt_long(Argc, Argv, options, longopts, NULL)) != -1) {
+ 		switch (ch) {
+ 		case 'b':
+-			if (backup_type == none)
+-				backup_type = numbered_existing;
++			backup_wanted = true;
+ 			if (optarg == NULL)
+ 				break;
+ 			if (verbose)
+@@ -579,6 +592,7 @@
+ 			/* FALLTHROUGH */
+ 		case 'z':
+ 			/* must directly follow 'b' case for backwards compat */
++			suffix_given = true;
+ 			simple_backup_suffix = xstrdup(optarg);
+ 			break;
+ 		case 'B':

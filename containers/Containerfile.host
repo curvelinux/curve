@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Throwaway LFS 12.4 build host.  Used only to build the chapter 5-6 cross
+# toolchain and temporary tools; it is never a parent of a Curve image.
+FROM docker.io/library/archlinux:latest
+
+RUN pacman -Syu --noconfirm --needed \
+        base-devel bison gawk m4 perl python texinfo wget xz \
+    && pacman -Scc --noconfirm
+
+# LFS 4.3: unprivileged build user.  4.4: Arch ships /etc/bash.bashrc,
+# which the book says to move aside so it cannot leak into the build.
+RUN groupadd lfs \
+    && useradd -s /bin/bash -g lfs -m -k /dev/null lfs \
+    && if [ -e /etc/bash.bashrc ]; then mv /etc/bash.bashrc /etc/bash.bashrc.NOUSE; fi
+
+CMD ["/bin/bash"]

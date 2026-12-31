@@ -1,0 +1,246 @@
+SPDX-License-Identifier: 0BSD
+
+patch: remove files that the patch header says do not exist
+
+A file that the patch turns into nothing (the new name is /dev/null or has
+the time stamp of the Unix epoch, as "diff -N" writes it) was left behind
+as an empty file, and so was a file whose creation was reversed with -R
+(unless -E was given).  GNU patch removes such a file, and then the
+directories that this leaves empty.  Do the same: pch.c records for each
+header whether it names no file, patch.c removes the empty result and
+prunes empty parent directories (relative names only, never above the
+current directory).  Reversing (-R) a patch whose new side is gone creates
+the file again, as GNU patch does; patch had asked for a file name.
+
+Reproducer: diff -ruN old new > p; patch -p1 < p, where "new" lacks a file
+that "old" has.  Expected: the file is gone.  Before: an empty file.
+
+--- a/src.freebsd/patch/patch.c
++++ b/src.freebsd/patch/patch.c
+@@ -90,6 +90,7 @@
+ 
+ static void	reinitialize_almost_everything(void);
+ static void	get_some_switches(void);
++static void	prune_empty_dirs(const char *);
+ static LINENUM	locate_hunk(LINENUM);
+ static void	abort_context_hunk(void);
+ static void	rej_line(int, LINENUM);
+@@ -448,13 +449,21 @@
+ 				 * creation to leave an empty file laying
+ 				 * around.
+ 				 */
+-				if ((remove_empty_files || remove_file) &&
++				/*
++				 * Curve: the same applies when the header of
++				 * the patch says that the file does not exist
++				 * after the patch (null device or epoch time
++				 * stamp, as "diff -N" writes).
++				 */
++				if ((remove_empty_files || remove_file ||
++				    pch_file_gone(reverse)) &&
+ 				    stat(realout, &statbuf) == 0 &&
+ 				    statbuf.st_size == 0) {
+ 					if (verbose)
+ 						say("Removing %s (empty after patching).\n",
+ 						    realout);
+ 					unlink(realout);
++					prune_empty_dirs(realout);
+ 				}
+ 			}
+ 		}
+@@ -531,6 +540,32 @@
+ 	get_some_switches();
+ }
+ 
++/*
++ * Curve: after a file was removed, remove the directories that it leaves
++ * empty, as far as they are part of the (relative) name.
++ */
++static void
++prune_empty_dirs(const char *path)
++{
++	char	*dir, *s;
++	const char *c;
++
++	if (*path == '/')
++		return;
++	/* A name that leaves the current directory is not touched. */
++	for (c = path; *c != '\0'; c++)
++		if ((c == path || c[-1] == '/') && c[0] == '.' && c[1] == '.' &&
++		    (c[2] == '/' || c[2] == '\0'))
++			return;
++	dir = xstrdup(path);
++	while ((s = strrchr(dir, '/')) != NULL) {
++		*s = '\0';
++		if (*dir == '\0' || rmdir(dir) != 0)
++			break;
++	}
++	free(dir);
++}
++
+ /* Process switches and filenames. */
+ 
+ static void
+--- a/src.freebsd/patch/pch.c
++++ b/src.freebsd/patch/pch.c
+@@ -36,6 +36,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <time.h>
+ #include <unistd.h>
+ 
+ #include "common.h"
+@@ -71,6 +72,9 @@
+ 
+ char		*source_file;
+ 
++/* Curve: the header of the patch that was read last names no file. */
++static bool	p_old_gone, p_new_gone;
++
+ static void	grow_hunkmax(void);
+ static int	intuit_diff_type(void);
+ static void	next_intuit_at(off_t, LINENUM);
+@@ -79,6 +83,7 @@
+ static char	*best_name(const struct file_name *, bool);
+ static char	*posix_name(const struct file_name *, bool);
+ static size_t	num_components(const char *);
++static bool	header_gone(const char *);
+ static LINENUM	strtolinenum(char *, char **);
+ 
+ /*
+@@ -241,6 +246,71 @@
+ 	return true;
+ }
+ 
++/*
++ * Curve: tell whether a header line names no file.  That is the case for the
++ * null device and for the time stamp of the Unix epoch, which is what
++ * "diff -N" writes for a file that does not exist on that side.  The time
++ * stamp has the form "YYYY-MM-DD HH:MM:SS[.fraction] [+-]HHMM" after a tab
++ * (or the ctime form that context diffs use, in local time).
++ */
++static bool
++header_gone(const char *s)
++{
++	struct tm tm;
++	const char *t;
++	int n, hh, mm, y, mo, d, h, mi, sec;
++	long off = 0;
++
++	while (isspace((unsigned char)*s))
++		s++;
++	if (strnEQ(s, _PATH_DEVNULL, sizeof(_PATH_DEVNULL) - 1) &&
++	    (s[sizeof(_PATH_DEVNULL) - 1] == '\0' ||
++	    isspace((unsigned char)s[sizeof(_PATH_DEVNULL) - 1])))
++		return true;
++	if ((t = strchr(s, '\t')) == NULL)
++		return false;
++	t++;
++	if (sscanf(t, "%d-%d-%d %d:%d:%d%n", &y, &mo, &d, &h, &mi, &sec,
++	    &n) != 6) {
++		/* Context diffs may use the form "Thu Jan  1 00:00:00 1970". */
++		memset(&tm, 0, sizeof(tm));
++		tm.tm_isdst = -1;
++		if (strptime(t, "%a %b %e %H:%M:%S %Y", &tm) == NULL)
++			return false;
++		return mktime(&tm) == 0;
++	}
++	t += n;
++	if (*t == '.')
++		for (t++; isdigit((unsigned char)*t); t++)
++			;
++	while (*t == ' ')
++		t++;
++	if ((*t == '+' || *t == '-') && sscanf(t + 1, "%2d%2d", &hh, &mm) == 2) {
++		off = (hh * 60L + mm) * 60L;
++		if (*t == '-')
++			off = -off;
++	}
++	memset(&tm, 0, sizeof(tm));
++	tm.tm_year = y - 1900;
++	tm.tm_mon = mo - 1;
++	tm.tm_mday = d;
++	tm.tm_hour = h;
++	tm.tm_min = mi;
++	tm.tm_sec = sec;
++	return timegm(&tm) - off == 0;
++}
++
++/*
++ * Curve: whether the file that results from the current patch does not
++ * exist.  With "reversed" the patch is applied backwards, so the old name
++ * is the one that counts.
++ */
++bool
++pch_file_gone(bool reversed)
++{
++	return reversed ? p_old_gone : p_new_gone;
++}
++
+ static void
+ p4_fetchname(struct file_name *name, char *str)
+ {
+@@ -315,16 +385,18 @@
+ 			fcl_line = p_input_line;
+ 			p_indent = indent;	/* assume this for now */
+ 		}
+-		if (!stars_last_line && strnEQ(s, "*** ", 4))
++		if (!stars_last_line && strnEQ(s, "*** ", 4)) {
+ 			names[OLD_FILE].path = fetchname(s + 4,
+ 			    &names[OLD_FILE].exists, strippath);
+-		else if (strnEQ(s, "--- ", 4)) {
++			names[OLD_FILE].gone = header_gone(s + 4);
++		} else if (strnEQ(s, "--- ", 4)) {
+ 			size_t off = 4;
+ 			if (piece_of_git && strippath == 957 &&
+ 			    strnEQ(s, "--- a/", 6))
+ 				off = 6;
+ 			names[NEW_FILE].path = fetchname(s + off,
+ 			    &names[NEW_FILE].exists, strippath);
++			names[NEW_FILE].gone = header_gone(s + off);
+ 		} else if (strnEQ(s, "+++ ", 4)) {
+ 			/* pretend it is the old name */
+ 			size_t off = 4;
+@@ -333,6 +405,7 @@
+ 				off = 6;
+ 			names[OLD_FILE].path = fetchname(s + off,
+ 			    &names[OLD_FILE].exists, strippath);
++			names[OLD_FILE].gone = header_gone(s + off);
+ 		} else if (strnEQ(s, "Index:", 6))
+ 			names[INDEX_FILE].path = fetchname(s + 6,
+ 			    &names[INDEX_FILE].exists, strippath);
+@@ -410,6 +483,15 @@
+ 		names[NEW_FILE] = tmp;
+ 	}
+ 
++	p_old_gone = names[OLD_FILE].gone;
++	p_new_gone = names[NEW_FILE].gone;
++	/*
++	 * Reversing a patch that deletes a file creates it again, even though
++	 * the hunks do not start at line 0.
++	 */
++	if (retval != 0 && reverse && p_new_gone)
++		ok_to_create_file = true;
++
+ 	/* Invalidated */
+ 	free(source_file);
+ 	source_file = NULL;
+--- a/src.freebsd/patch/pch.h
++++ b/src.freebsd/patch/pch.h
+@@ -34,6 +34,7 @@
+ struct file_name {
+ 	char *path;
+ 	bool exists;
++	bool gone;	/* the header names no file (null device or epoch) */
+ };
+ 
+ extern char	*source_file;
+@@ -44,6 +45,7 @@
+ bool		there_is_another_patch(void);
+ bool		another_hunk(void);
+ bool		pch_swap(void);
++bool		pch_file_gone(bool);
+ char		*pfetch(LINENUM);
+ size_t		pch_line_len(LINENUM);
+ LINENUM		pch_first(void);

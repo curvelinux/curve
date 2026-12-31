@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Components remaining in the transitional recipe repository rev (ADR 0030).
+# Columns: pkgname, pkgver, target disposition, SPDX license expression.
+# Entries are removed as later phases replace components or move permissive
+# libraries into core; rev is removed once this list is empty.
+acl	2.3.2	open	LGPL-2.1-or-later AND GPL-2.0-or-later
+attr	2.5.2	open	LGPL-2.1-or-later AND GPL-2.0-or-later
+autoconf	2.72	drop-build	GPL-3.0-or-later WITH Autoconf-exception-3.0
+automake	1.18.1	drop-build	GPL-2.0-or-later
+bc	7.0.3	core	BSD-2-Clause
+bzip2	1.0.8	core	bzip2-1.0.6
+dejagnu	1.6.3	drop-test	GPL-3.0-or-later
+e2fsprogs	1.47.3	open	GPL-2.0-only AND LGPL-2.0-only AND BSD-3-Clause AND MIT
+expat	2.7.1	core	MIT
+expect	5.45.4	drop-test	LicenseRef-Public-Domain
+file	5.46	core	BSD-2-Clause
+flit-core	3.12.0	core-build	BSD-3-Clause
+gdbm	1.26	open	GPL-3.0-or-later
+glibc	2.42	phase6-lovelibc	LGPL-2.1-or-later AND GPL-2.0-or-later
+grub	2.12	phase7-limine	GPL-3.0-or-later
+iana-etc	20250807	core	LicenseRef-Public-Domain
+inetutils	2.6	phase6-curio	GPL-3.0-or-later
+intltool	0.51.0	drop-build	GPL-2.0-or-later
+iproute2	6.16.0	phase6-curio	GPL-2.0-only
+jinja2	3.1.6	core-build	BSD-3-Clause
+kbd	2.8.0	open	GPL-2.0-or-later
+less	679	core	GPL-3.0-or-later OR BSD-2-Clause
+libcap	2.76	core	BSD-3-Clause OR GPL-2.0-only
+libffi	3.5.2	core	MIT
+libpipeline	1.5.8	drop	GPL-3.0-or-later
+libxcrypt	4.4.38	phase6-lovelibc	LGPL-2.1-or-later
+linux-api-headers	6.16.1	core	GPL-2.0-only WITH Linux-syscall-note
+lz4	1.10.0	open	BSD-2-Clause AND GPL-2.0-or-later
+man-pages	6.15	open	GPL-2.0-or-later AND BSD-3-Clause AND MIT
+markupsafe	3.0.2	core-build	BSD-3-Clause
+meson	1.8.3	core-build	Apache-2.0
+ncurses	6.5.20250809	core	X11
+openssl	3.5.2	core	Apache-2.0
+packaging	25.0	core-build	Apache-2.0 OR BSD-2-Clause
+perl	5.42.0	core-build	Artistic-1.0-Perl OR GPL-1.0-or-later
+pkgconf	2.5.1	core	ISC
+python	3.13.7	core-build	PSF-2.0
+readline	8.3	phase6-libedit	GPL-3.0-or-later
+setuptools	80.9.0	core-build	MIT
+shadow	4.18.0	phase6-core	BSD-3-Clause AND GPL-2.0-or-later
+tcl	8.6.16	drop-test	TCL
+tzdata	2025b	core	LicenseRef-Public-Domain
+util-linux	2.41.1	open	GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause
+vim	9.1.1629	extra	Vim
+wheel	0.46.1	core-build	MIT
+xml-parser	2.47	drop-build	Artistic-1.0-Perl OR GPL-1.0-or-later
+xz	5.8.1	core	0BSD
+zlib	1.3.1	core	Zlib
+zstd	1.5.7	core	BSD-3-Clause

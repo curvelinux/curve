@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Pinned source archives for curve/kernel-build on Phase 5 (ADR 0023, ADR 0024,
+# ADR 0043): name, SHA-256, upstream origin, SPDX license.
+make-4.4.1.tar.gz dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3 https://mirrors.kernel.org/gnu/make/make-4.4.1.tar.gz GPL-3.0-or-later
+kmod-34.2.tar.xz 5a5d5073070cc7e0c7a7a3c6ec2a0e1780850c8b47b3e3892226b93ffcb9cb54 https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz GPL-2.0-or-later

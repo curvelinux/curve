@@ -1,0 +1,45 @@
+SPDX-License-Identifier: CC-PDDC
+
+This patch changes oksh 7.9. The file it changes (c_test.c) is in the public
+domain (see LEGAL in the oksh tree). The patch is dedicated to the public
+domain on the same terms. Apply with "patch -p1" in the top directory of the
+oksh-7.9 sources.
+
+test, [: a unary operator with a two-argument test applies to its operand
+
+POSIX (test, "2 arguments") says that when the first of two arguments is a
+unary primary, the result is that of the unary test of the second argument,
+whatever the second argument is. oksh gave binary operators precedence in
+the general parser, so test -z ">", test -n "<", test -z "=" and
+test ! -z ">" failed with "missing second argument" and status 2 (the status
+must be 1 or 0). configure scripts and libtool run such tests on command-line
+arguments, and two libtool tests (execute mode, low max_cmd_len) failed.
+
+The special cases for up to five arguments already handle "!" and three
+arguments. This adds the two-argument case: the unary operator is evaluated
+on the following argument. Tests with more arguments, [[ ]] and the grammar
+of the general parser are not changed.
+--- a/c_test.c
++++ b/c_test.c
+@@ -162,6 +162,21 @@
+ 					res = !res;
+ 				return !res;
+ 			}
++			if (argc == 2 && (op = (Test_op) (*te.isa)(&te,
++			    TM_UNOP))) {
++				/*
++				 * POSIX: with two arguments, a first argument
++				 * that is a unary primary applies to the
++				 * second, whatever it is (test -z ">").
++				 */
++				opnd1 = (*te.getopnd)(&te, op, 1);
++				res = (*te.eval)(&te, op, opnd1, NULL, 1);
++				if (te.flags & TEF_ERROR)
++					return T_ERR_EXIT;
++				if (invert & 1)
++					res = !res;
++				return !res;
++			}
+ 			if ((*te.isa)(&te, TM_NOT)) {
+ 				invert++;
+ 			} else

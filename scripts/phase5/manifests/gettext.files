@@ -1,0 +1,31 @@
+/usr/include/autosprintf.h
+/usr/include/gettext-po.h
+/usr/include/textstyle.h
+/usr/include/textstyle/stdbool.h
+/usr/include/textstyle/version.h
+/usr/include/textstyle/woe32dll.h
+/usr/lib/libasprintf.la
+/usr/lib/libasprintf.so
+/usr/lib/libasprintf.so.0
+/usr/lib/libasprintf.so.0.0.0
+/usr/lib/libgettextlib-0.26.so
+/usr/lib/libgettextlib.la
+/usr/lib/libgettextlib.so
+/usr/lib/libgettextpo.la
+/usr/lib/libgettextpo.so
+/usr/lib/libgettextpo.so.0
+/usr/lib/libgettextpo.so.0.5.15
+/usr/lib/libgettextsrc-0.26.so
+/usr/lib/libgettextsrc.la
+/usr/lib/libgettextsrc.so
+/usr/lib/libtextstyle.la
+/usr/lib/libtextstyle.so
+/usr/lib/libtextstyle.so.0
+/usr/lib/libtextstyle.so.0.2.6
+/usr/lib/preloadable_libintl.so
+d /usr/include
+d /usr/include/textstyle
+d /usr/lib
+d /usr/lib/gettext
+d /usr/libexec
+d /usr/libexec/gettext

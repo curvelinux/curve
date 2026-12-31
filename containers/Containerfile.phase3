@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Phase 3: GNU coreutils, findutils, grep, sed, gawk, procps-ng and psmisc are
+# replaced by curio (coreutils programs, sed, the process tools) and credere
+# (grep, find, xargs, sort, awk, join, unexpand, pathchk, stdbuf).  Build
+# context: the directory written by scripts/phase3/make-context.sh.  Driver:
+# scripts/phase3/build-images.sh.
+#
+#   --target shadow    localhost/curve/base:phase3-shadow
+#                      Phase 3 tools first in PATH, GNU tools still installed
+#   (default)          localhost/curve/base:phase3
+#                      the seven GNU packages removed; /usr/bin and /usr/sbin
+#                      hold links to the Phase 3 programs
+
+ARG BASE=localhost/curve/base:phase2
+
+# Compile the tools; nothing from this stage except /stage is kept.
+FROM ${BASE} AS build
+COPY src/ /src/
+COPY phase3/build-tools.sh phase3/build-credere.sh phase3/check-credere.sh \
+	phase3/programs.list phase3/revs /phase3/
+ARG JOBS=8
+RUN JOBS=${JOBS} nice -n 19 sh /phase3/build-tools.sh
+
+# Shadow pass image.
+FROM ${BASE} AS shadow
+COPY --from=build /stage/ /
+ENV PATH=/opt/curve/bin:/usr/bin:/usr/sbin
+# Index the man pages of credere for apropos and whatis.
+RUN makewhatis /usr/share/man /opt/curve/share/man
+
+# Removal pass image.
+FROM shadow AS removal
+COPY phase3/remove-gnu.sh /phase3/
+COPY phase3/manifests/ /phase3/manifests/
+# The list as build-tools.sh left it: identical to programs.list unless a dry
+# run allowed missing applets.
+COPY --from=build /phase3/programs.list /phase3/programs.list
+RUN sh /phase3/remove-gnu.sh && rm -rf /phase3

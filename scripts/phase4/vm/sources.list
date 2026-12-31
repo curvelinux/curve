@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Pinned source archives for curve/vm-test (ADR 0035): name, SHA-256,
+# upstream URL, SPDX license.
+pcre2-10.45.tar.bz2 21547f3516120c75597e5b30a992e27a592a31950b5140e7b8bfde3f192033c4 https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.45/pcre2-10.45.tar.bz2 BSD-3-Clause
+pixman-0.46.4.tar.gz d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c https://www.cairographics.org/releases/pixman-0.46.4.tar.gz MIT
+glib-2.84.4.tar.xz 8a9ea10943c36fc117e253f80c91e477b673525ae45762942858aef57631bb90 https://download.gnome.org/sources/glib/2.84/glib-2.84.4.tar.xz LGPL-2.1-or-later
+distlib-0.3.9-py2.py3-none-any.whl 47f8c22fd27c27e25a65601af709b38e4f0a45ea4fc2e710f65755fa8caaaf87 https://files.pythonhosted.org/packages/91/a1/cf2472db20f7ce4a6be1253a81cfdf85ad9c7885ffbed7047fb72c24cf87/distlib-0.3.9-py2.py3-none-any.whl PSF-2.0
+qemu-10.0.2.tar.xz ef786f2398cb5184600f69aef4d5d691efd44576a3cff4126d38d4c6fec87759 https://download.qemu.org/qemu-10.0.2.tar.xz GPL-2.0-only,LGPL-2.1-or-later,BSD-2-Clause,BSD-3-Clause,MIT

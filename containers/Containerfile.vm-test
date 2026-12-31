@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Host-side VM test container curve/vm-test (ADR 0035).  Built on top of
+# localhost/curve/base:phase4, adding only /opt/curve/vm-test (QEMU
+# x86_64-softmmu, qemu-img, QEMU's bundled PC BIOS/ROM blobs, and QEMU's direct
+# runtime libraries pcre2, pixman and glib2).
+#
+# Never shipped in any Curve rootfs, package, repository or ISO, and never a
+# parent of curve/base.  Its installed contents are recorded in
+# audit/phase4-verification.rst before use.
+
+ARG BASE=localhost/curve/base:phase4
+
+FROM ${BASE} AS build
+COPY src/ /src/
+COPY vm/sources.list vm/build-tools.sh /vm/
+ARG JOBS=8
+RUN JOBS=${JOBS} nice -n 19 sh /vm/build-tools.sh
+
+FROM ${BASE}
+COPY --from=build /stage/ /
+RUN ldconfig
+ENV PATH=/opt/curve/vm-test/bin:/opt/curve/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin

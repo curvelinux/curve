@@ -1,0 +1,145 @@
+/usr/bin/find
+/usr/bin/locate
+/usr/bin/updatedb
+/usr/bin/xargs
+/usr/libexec/frcode
+/usr/share/info/dir
+/usr/share/info/find-maint.info
+/usr/share/info/find.info
+/usr/share/locale/be/LC_MESSAGES/findutils.mo
+/usr/share/locale/bg/LC_MESSAGES/findutils.mo
+/usr/share/locale/ca/LC_MESSAGES/findutils.mo
+/usr/share/locale/cs/LC_MESSAGES/findutils.mo
+/usr/share/locale/da/LC_MESSAGES/findutils.mo
+/usr/share/locale/de/LC_MESSAGES/findutils.mo
+/usr/share/locale/el/LC_MESSAGES/findutils.mo
+/usr/share/locale/eo/LC_MESSAGES/findutils.mo
+/usr/share/locale/es/LC_MESSAGES/findutils.mo
+/usr/share/locale/et/LC_MESSAGES/findutils.mo
+/usr/share/locale/fi/LC_MESSAGES/findutils.mo
+/usr/share/locale/fr/LC_MESSAGES/findutils.mo
+/usr/share/locale/ga/LC_MESSAGES/findutils.mo
+/usr/share/locale/gl/LC_MESSAGES/findutils.mo
+/usr/share/locale/hr/LC_MESSAGES/findutils.mo
+/usr/share/locale/hu/LC_MESSAGES/findutils.mo
+/usr/share/locale/id/LC_MESSAGES/findutils.mo
+/usr/share/locale/it/LC_MESSAGES/findutils.mo
+/usr/share/locale/ja/LC_MESSAGES/findutils.mo
+/usr/share/locale/ka/LC_MESSAGES/findutils.mo
+/usr/share/locale/ko/LC_MESSAGES/findutils.mo
+/usr/share/locale/lg/LC_MESSAGES/findutils.mo
+/usr/share/locale/lt/LC_MESSAGES/findutils.mo
+/usr/share/locale/ms/LC_MESSAGES/findutils.mo
+/usr/share/locale/nb/LC_MESSAGES/findutils.mo
+/usr/share/locale/nl/LC_MESSAGES/findutils.mo
+/usr/share/locale/pl/LC_MESSAGES/findutils.mo
+/usr/share/locale/pt/LC_MESSAGES/findutils.mo
+/usr/share/locale/pt_BR/LC_MESSAGES/findutils.mo
+/usr/share/locale/ro/LC_MESSAGES/findutils.mo
+/usr/share/locale/ru/LC_MESSAGES/findutils.mo
+/usr/share/locale/sk/LC_MESSAGES/findutils.mo
+/usr/share/locale/sl/LC_MESSAGES/findutils.mo
+/usr/share/locale/sr/LC_MESSAGES/findutils.mo
+/usr/share/locale/sv/LC_MESSAGES/findutils.mo
+/usr/share/locale/tr/LC_MESSAGES/findutils.mo
+/usr/share/locale/uk/LC_MESSAGES/findutils.mo
+/usr/share/locale/vi/LC_MESSAGES/findutils.mo
+/usr/share/locale/zh_CN/LC_MESSAGES/findutils.mo
+/usr/share/locale/zh_TW/LC_MESSAGES/findutils.mo
+/usr/share/man/man1/find.1
+/usr/share/man/man1/locate.1
+/usr/share/man/man1/updatedb.1
+/usr/share/man/man1/xargs.1
+/usr/share/man/man5/locatedb.5
+d /usr
+d /usr/bin
+d /usr/libexec
+d /usr/share
+d /usr/share/info
+d /usr/share/locale
+d /usr/share/locale/be
+d /usr/share/locale/be/LC_MESSAGES
+d /usr/share/locale/bg
+d /usr/share/locale/bg/LC_MESSAGES
+d /usr/share/locale/ca
+d /usr/share/locale/ca/LC_MESSAGES
+d /usr/share/locale/cs
+d /usr/share/locale/cs/LC_MESSAGES
+d /usr/share/locale/da
+d /usr/share/locale/da/LC_MESSAGES
+d /usr/share/locale/de
+d /usr/share/locale/de/LC_MESSAGES
+d /usr/share/locale/el
+d /usr/share/locale/el/LC_MESSAGES
+d /usr/share/locale/eo
+d /usr/share/locale/eo/LC_MESSAGES
+d /usr/share/locale/es
+d /usr/share/locale/es/LC_MESSAGES
+d /usr/share/locale/et
+d /usr/share/locale/et/LC_MESSAGES
+d /usr/share/locale/fi
+d /usr/share/locale/fi/LC_MESSAGES
+d /usr/share/locale/fr
+d /usr/share/locale/fr/LC_MESSAGES
+d /usr/share/locale/ga
+d /usr/share/locale/ga/LC_MESSAGES
+d /usr/share/locale/gl
+d /usr/share/locale/gl/LC_MESSAGES
+d /usr/share/locale/hr
+d /usr/share/locale/hr/LC_MESSAGES
+d /usr/share/locale/hu
+d /usr/share/locale/hu/LC_MESSAGES
+d /usr/share/locale/id
+d /usr/share/locale/id/LC_MESSAGES
+d /usr/share/locale/it
+d /usr/share/locale/it/LC_MESSAGES
+d /usr/share/locale/ja
+d /usr/share/locale/ja/LC_MESSAGES
+d /usr/share/locale/ka
+d /usr/share/locale/ka/LC_MESSAGES
+d /usr/share/locale/ko
+d /usr/share/locale/ko/LC_MESSAGES
+d /usr/share/locale/lg
+d /usr/share/locale/lg/LC_MESSAGES
+d /usr/share/locale/lt
+d /usr/share/locale/lt/LC_MESSAGES
+d /usr/share/locale/ms
+d /usr/share/locale/ms/LC_MESSAGES
+d /usr/share/locale/nb
+d /usr/share/locale/nb/LC_MESSAGES
+d /usr/share/locale/nl
+d /usr/share/locale/nl/LC_MESSAGES
+d /usr/share/locale/pl
+d /usr/share/locale/pl/LC_MESSAGES
+d /usr/share/locale/pt
+d /usr/share/locale/pt/LC_MESSAGES
+d /usr/share/locale/pt_BR
+d /usr/share/locale/pt_BR/LC_MESSAGES
+d /usr/share/locale/ro
+d /usr/share/locale/ro/LC_MESSAGES
+d /usr/share/locale/ru
+d /usr/share/locale/ru/LC_MESSAGES
+d /usr/share/locale/sk
+d /usr/share/locale/sk/LC_MESSAGES
+d /usr/share/locale/sl
+d /usr/share/locale/sl/LC_MESSAGES
+d /usr/share/locale/sr
+d /usr/share/locale/sr/LC_MESSAGES
+d /usr/share/locale/sv
+d /usr/share/locale/sv/LC_MESSAGES
+d /usr/share/locale/tr
+d /usr/share/locale/tr/LC_MESSAGES
+d /usr/share/locale/uk
+d /usr/share/locale/uk/LC_MESSAGES
+d /usr/share/locale/vi
+d /usr/share/locale/vi/LC_MESSAGES
+d /usr/share/locale/zh_CN
+d /usr/share/locale/zh_CN/LC_MESSAGES
+d /usr/share/locale/zh_TW
+d /usr/share/locale/zh_TW/LC_MESSAGES
+d /usr/share/man
+d /usr/share/man/man1
+d /usr/share/man/man5
+d /var
+d /var/lib
+d /var/lib/locate

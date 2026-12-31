@@ -1,0 +1,7 @@
+/usr/bin/patch
+/usr/share/man/man1/patch.1
+d /usr
+d /usr/bin
+d /usr/share
+d /usr/share/man
+d /usr/share/man/man1

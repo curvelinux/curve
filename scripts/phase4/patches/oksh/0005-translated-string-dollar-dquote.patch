@@ -1,0 +1,44 @@
+SPDX-License-Identifier: CC-PDDC
+
+This patch changes oksh 7.9. The file it changes (lex.c) is in the public
+domain (see LEGAL in the oksh tree, which names the exceptions; lex.c is not
+one of them). The patch is dedicated to the public domain on the same terms.
+Apply with "patch -p1" in the top directory of the oksh-7.9 sources.
+
+Read the translated string $"..." as an ordinary double-quoted string
+
+bash writes $"text" for a string that a message catalog may translate; with
+no translation it is the same as "text". oksh reads the $ as a literal dollar
+sign in front of a quoted string, so the program that is run through #!/bin/sh
+prints a stray "$" before every such message. The glibc scripts ldd, sotruss
+and xtrace (and tzselect for its messages) write their usage, version and error
+texts this way, and Curve runs them with oksh once bash is removed.
+
+With this change, the lexer drops the "$" when it is followed by a double
+quote and the text is not inside double quotes already and not in a here
+document: at the start of a word or in the words of ${...} (also the ones
+inside "${...}"). The string is then read as if the "$" were not there, so
+variable and command substitutions and the backslash rules are those of
+"...". Directly inside double quotes the " ends the string, so "a$" and
+"a$"b stay as they were (a literal dollar sign), as in bash. There is no
+translation: the text is used as it is. Other forms are unchanged: $'...'
+(a dollar sign in front of a single-quoted string), $$ and $ at the end of a
+word.
+--- a/lex.c
++++ b/lex.c
+@@ -416,6 +416,15 @@ yylex(int cf)
+ 					*wp++ = '\0';
+ 					*wp++ = CSUBST;
+ 					*wp++ = 'X';
++				} else if (c == '"' && !(cf & HEREDOC) &&
++				    (state == SBASE || state == SBRACE ||
++				    state == STBRACE || state == SBRACEQ)) {
++					/* $"..." is the translated string of
++					 * bash: read it as "...".  Directly
++					 * inside double quotes the " ends the
++					 * string, so the $ stays a literal.
++					 */
++					ungetsc(c);
+ 				} else {
+ 					*wp++ = CHAR, *wp++ = '$';
+ 					ungetsc(c);

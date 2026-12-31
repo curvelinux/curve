@@ -1,0 +1,196 @@
+/usr/bin/fuser
+/usr/bin/killall
+/usr/bin/peekfd
+/usr/bin/prtstat
+/usr/bin/pslog
+/usr/bin/pstree
+/usr/bin/pstree.x11
+/usr/share/locale/bg/LC_MESSAGES/psmisc.mo
+/usr/share/locale/ca/LC_MESSAGES/psmisc.mo
+/usr/share/locale/cs/LC_MESSAGES/psmisc.mo
+/usr/share/locale/da/LC_MESSAGES/psmisc.mo
+/usr/share/locale/de/LC_MESSAGES/psmisc.mo
+/usr/share/locale/el/LC_MESSAGES/psmisc.mo
+/usr/share/locale/eo/LC_MESSAGES/psmisc.mo
+/usr/share/locale/es/LC_MESSAGES/psmisc.mo
+/usr/share/locale/eu/LC_MESSAGES/psmisc.mo
+/usr/share/locale/fi/LC_MESSAGES/psmisc.mo
+/usr/share/locale/fr/LC_MESSAGES/psmisc.mo
+/usr/share/locale/hr/LC_MESSAGES/psmisc.mo
+/usr/share/locale/hu/LC_MESSAGES/psmisc.mo
+/usr/share/locale/id/LC_MESSAGES/psmisc.mo
+/usr/share/locale/it/LC_MESSAGES/psmisc.mo
+/usr/share/locale/ja/LC_MESSAGES/psmisc.mo
+/usr/share/locale/ka/LC_MESSAGES/psmisc.mo
+/usr/share/locale/ko/LC_MESSAGES/psmisc.mo
+/usr/share/locale/nb/LC_MESSAGES/psmisc.mo
+/usr/share/locale/nl/LC_MESSAGES/psmisc.mo
+/usr/share/locale/pl/LC_MESSAGES/psmisc.mo
+/usr/share/locale/pt/LC_MESSAGES/psmisc.mo
+/usr/share/locale/pt_BR/LC_MESSAGES/psmisc.mo
+/usr/share/locale/ro/LC_MESSAGES/psmisc.mo
+/usr/share/locale/ru/LC_MESSAGES/psmisc.mo
+/usr/share/locale/sr/LC_MESSAGES/psmisc.mo
+/usr/share/locale/sv/LC_MESSAGES/psmisc.mo
+/usr/share/locale/uk/LC_MESSAGES/psmisc.mo
+/usr/share/locale/vi/LC_MESSAGES/psmisc.mo
+/usr/share/locale/zh_CN/LC_MESSAGES/psmisc.mo
+/usr/share/locale/zh_TW/LC_MESSAGES/psmisc.mo
+/usr/share/man/da/man1/prtstat.1
+/usr/share/man/da/man1/pslog.1
+/usr/share/man/de/man1/fuser.1
+/usr/share/man/de/man1/killall.1
+/usr/share/man/de/man1/peekfd.1
+/usr/share/man/de/man1/prtstat.1
+/usr/share/man/de/man1/pslog.1
+/usr/share/man/de/man1/pstree.1
+/usr/share/man/fr/man1/fuser.1
+/usr/share/man/fr/man1/killall.1
+/usr/share/man/fr/man1/peekfd.1
+/usr/share/man/fr/man1/prtstat.1
+/usr/share/man/fr/man1/pslog.1
+/usr/share/man/fr/man1/pstree.1
+/usr/share/man/hr/man1/fuser.1
+/usr/share/man/hr/man1/killall.1
+/usr/share/man/hr/man1/peekfd.1
+/usr/share/man/hr/man1/prtstat.1
+/usr/share/man/hr/man1/pslog.1
+/usr/share/man/hr/man1/pstree.1
+/usr/share/man/ko/man1/fuser.1
+/usr/share/man/ko/man1/killall.1
+/usr/share/man/ko/man1/peekfd.1
+/usr/share/man/ko/man1/prtstat.1
+/usr/share/man/ko/man1/pslog.1
+/usr/share/man/ko/man1/pstree.1
+/usr/share/man/man1/fuser.1
+/usr/share/man/man1/killall.1
+/usr/share/man/man1/peekfd.1
+/usr/share/man/man1/prtstat.1
+/usr/share/man/man1/pslog.1
+/usr/share/man/man1/pstree.1
+/usr/share/man/pt_BR/man1/fuser.1
+/usr/share/man/pt_BR/man1/killall.1
+/usr/share/man/pt_BR/man1/peekfd.1
+/usr/share/man/pt_BR/man1/prtstat.1
+/usr/share/man/pt_BR/man1/pslog.1
+/usr/share/man/pt_BR/man1/pstree.1
+/usr/share/man/ro/man1/fuser.1
+/usr/share/man/ro/man1/killall.1
+/usr/share/man/ro/man1/peekfd.1
+/usr/share/man/ro/man1/prtstat.1
+/usr/share/man/ro/man1/pslog.1
+/usr/share/man/ro/man1/pstree.1
+/usr/share/man/ru/man1/fuser.1
+/usr/share/man/ru/man1/killall.1
+/usr/share/man/ru/man1/peekfd.1
+/usr/share/man/ru/man1/prtstat.1
+/usr/share/man/ru/man1/pslog.1
+/usr/share/man/ru/man1/pstree.1
+/usr/share/man/sr/man1/fuser.1
+/usr/share/man/sr/man1/killall.1
+/usr/share/man/sr/man1/peekfd.1
+/usr/share/man/sr/man1/prtstat.1
+/usr/share/man/sr/man1/pslog.1
+/usr/share/man/sr/man1/pstree.1
+/usr/share/man/sv/man1/fuser.1
+/usr/share/man/sv/man1/killall.1
+/usr/share/man/sv/man1/peekfd.1
+/usr/share/man/sv/man1/prtstat.1
+/usr/share/man/sv/man1/pslog.1
+/usr/share/man/sv/man1/pstree.1
+/usr/share/man/uk/man1/fuser.1
+/usr/share/man/uk/man1/killall.1
+/usr/share/man/uk/man1/peekfd.1
+/usr/share/man/uk/man1/prtstat.1
+/usr/share/man/uk/man1/pslog.1
+/usr/share/man/uk/man1/pstree.1
+d /usr
+d /usr/bin
+d /usr/share
+d /usr/share/locale
+d /usr/share/locale/bg
+d /usr/share/locale/bg/LC_MESSAGES
+d /usr/share/locale/ca
+d /usr/share/locale/ca/LC_MESSAGES
+d /usr/share/locale/cs
+d /usr/share/locale/cs/LC_MESSAGES
+d /usr/share/locale/da
+d /usr/share/locale/da/LC_MESSAGES
+d /usr/share/locale/de
+d /usr/share/locale/de/LC_MESSAGES
+d /usr/share/locale/el
+d /usr/share/locale/el/LC_MESSAGES
+d /usr/share/locale/eo
+d /usr/share/locale/eo/LC_MESSAGES
+d /usr/share/locale/es
+d /usr/share/locale/es/LC_MESSAGES
+d /usr/share/locale/eu
+d /usr/share/locale/eu/LC_MESSAGES
+d /usr/share/locale/fi
+d /usr/share/locale/fi/LC_MESSAGES
+d /usr/share/locale/fr
+d /usr/share/locale/fr/LC_MESSAGES
+d /usr/share/locale/hr
+d /usr/share/locale/hr/LC_MESSAGES
+d /usr/share/locale/hu
+d /usr/share/locale/hu/LC_MESSAGES
+d /usr/share/locale/id
+d /usr/share/locale/id/LC_MESSAGES
+d /usr/share/locale/it
+d /usr/share/locale/it/LC_MESSAGES
+d /usr/share/locale/ja
+d /usr/share/locale/ja/LC_MESSAGES
+d /usr/share/locale/ka
+d /usr/share/locale/ka/LC_MESSAGES
+d /usr/share/locale/ko
+d /usr/share/locale/ko/LC_MESSAGES
+d /usr/share/locale/nb
+d /usr/share/locale/nb/LC_MESSAGES
+d /usr/share/locale/nl
+d /usr/share/locale/nl/LC_MESSAGES
+d /usr/share/locale/pl
+d /usr/share/locale/pl/LC_MESSAGES
+d /usr/share/locale/pt
+d /usr/share/locale/pt/LC_MESSAGES
+d /usr/share/locale/pt_BR
+d /usr/share/locale/pt_BR/LC_MESSAGES
+d /usr/share/locale/ro
+d /usr/share/locale/ro/LC_MESSAGES
+d /usr/share/locale/ru
+d /usr/share/locale/ru/LC_MESSAGES
+d /usr/share/locale/sr
+d /usr/share/locale/sr/LC_MESSAGES
+d /usr/share/locale/sv
+d /usr/share/locale/sv/LC_MESSAGES
+d /usr/share/locale/uk
+d /usr/share/locale/uk/LC_MESSAGES
+d /usr/share/locale/vi
+d /usr/share/locale/vi/LC_MESSAGES
+d /usr/share/locale/zh_CN
+d /usr/share/locale/zh_CN/LC_MESSAGES
+d /usr/share/locale/zh_TW
+d /usr/share/locale/zh_TW/LC_MESSAGES
+d /usr/share/man
+d /usr/share/man/da
+d /usr/share/man/da/man1
+d /usr/share/man/de
+d /usr/share/man/de/man1
+d /usr/share/man/fr
+d /usr/share/man/fr/man1
+d /usr/share/man/hr
+d /usr/share/man/hr/man1
+d /usr/share/man/ko
+d /usr/share/man/ko/man1
+d /usr/share/man/man1
+d /usr/share/man/pt_BR
+d /usr/share/man/pt_BR/man1
+d /usr/share/man/ro
+d /usr/share/man/ro/man1
+d /usr/share/man/ru
+d /usr/share/man/ru/man1
+d /usr/share/man/sr
+d /usr/share/man/sr/man1
+d /usr/share/man/sv
+d /usr/share/man/sv/man1
+d /usr/share/man/uk
+d /usr/share/man/uk/man1

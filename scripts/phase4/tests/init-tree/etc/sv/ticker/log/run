@@ -1,0 +1,4 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+mkdir -p /var/log/ticker
+exec svlogd -tt /var/log/ticker

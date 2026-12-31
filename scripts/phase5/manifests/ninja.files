@@ -1,0 +1,10 @@
+/usr/bin/ninja
+/usr/share/bash-completion/completions/ninja
+/usr/share/zsh/site-functions/_ninja
+d /usr
+d /usr/bin
+d /usr/share
+d /usr/share/bash-completion
+d /usr/share/bash-completion/completions
+d /usr/share/zsh
+d /usr/share/zsh/site-functions

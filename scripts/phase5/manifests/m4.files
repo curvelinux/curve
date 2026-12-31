@@ -1,0 +1,94 @@
+/usr/bin/m4
+/usr/share/info/dir
+/usr/share/info/m4.info
+/usr/share/info/m4.info-1
+/usr/share/info/m4.info-2
+/usr/share/locale/bg/LC_MESSAGES/m4.mo
+/usr/share/locale/cs/LC_MESSAGES/m4.mo
+/usr/share/locale/da/LC_MESSAGES/m4.mo
+/usr/share/locale/de/LC_MESSAGES/m4.mo
+/usr/share/locale/el/LC_MESSAGES/m4.mo
+/usr/share/locale/eo/LC_MESSAGES/m4.mo
+/usr/share/locale/es/LC_MESSAGES/m4.mo
+/usr/share/locale/fi/LC_MESSAGES/m4.mo
+/usr/share/locale/fr/LC_MESSAGES/m4.mo
+/usr/share/locale/ga/LC_MESSAGES/m4.mo
+/usr/share/locale/gl/LC_MESSAGES/m4.mo
+/usr/share/locale/hr/LC_MESSAGES/m4.mo
+/usr/share/locale/id/LC_MESSAGES/m4.mo
+/usr/share/locale/ja/LC_MESSAGES/m4.mo
+/usr/share/locale/ka/LC_MESSAGES/m4.mo
+/usr/share/locale/ko/LC_MESSAGES/m4.mo
+/usr/share/locale/nl/LC_MESSAGES/m4.mo
+/usr/share/locale/pl/LC_MESSAGES/m4.mo
+/usr/share/locale/pt_BR/LC_MESSAGES/m4.mo
+/usr/share/locale/ro/LC_MESSAGES/m4.mo
+/usr/share/locale/ru/LC_MESSAGES/m4.mo
+/usr/share/locale/sr/LC_MESSAGES/m4.mo
+/usr/share/locale/sv/LC_MESSAGES/m4.mo
+/usr/share/locale/uk/LC_MESSAGES/m4.mo
+/usr/share/locale/vi/LC_MESSAGES/m4.mo
+/usr/share/locale/zh_CN/LC_MESSAGES/m4.mo
+/usr/share/locale/zh_TW/LC_MESSAGES/m4.mo
+/usr/share/man/man1/m4.1
+d /usr
+d /usr/bin
+d /usr/share
+d /usr/share/info
+d /usr/share/locale
+d /usr/share/locale/bg
+d /usr/share/locale/bg/LC_MESSAGES
+d /usr/share/locale/cs
+d /usr/share/locale/cs/LC_MESSAGES
+d /usr/share/locale/da
+d /usr/share/locale/da/LC_MESSAGES
+d /usr/share/locale/de
+d /usr/share/locale/de/LC_MESSAGES
+d /usr/share/locale/el
+d /usr/share/locale/el/LC_MESSAGES
+d /usr/share/locale/eo
+d /usr/share/locale/eo/LC_MESSAGES
+d /usr/share/locale/es
+d /usr/share/locale/es/LC_MESSAGES
+d /usr/share/locale/fi
+d /usr/share/locale/fi/LC_MESSAGES
+d /usr/share/locale/fr
+d /usr/share/locale/fr/LC_MESSAGES
+d /usr/share/locale/ga
+d /usr/share/locale/ga/LC_MESSAGES
+d /usr/share/locale/gl
+d /usr/share/locale/gl/LC_MESSAGES
+d /usr/share/locale/hr
+d /usr/share/locale/hr/LC_MESSAGES
+d /usr/share/locale/id
+d /usr/share/locale/id/LC_MESSAGES
+d /usr/share/locale/ja
+d /usr/share/locale/ja/LC_MESSAGES
+d /usr/share/locale/ka
+d /usr/share/locale/ka/LC_MESSAGES
+d /usr/share/locale/ko
+d /usr/share/locale/ko/LC_MESSAGES
+d /usr/share/locale/nl
+d /usr/share/locale/nl/LC_MESSAGES
+d /usr/share/locale/pl
+d /usr/share/locale/pl/LC_MESSAGES
+d /usr/share/locale/pt_BR
+d /usr/share/locale/pt_BR/LC_MESSAGES
+d /usr/share/locale/ro
+d /usr/share/locale/ro/LC_MESSAGES
+d /usr/share/locale/ru
+d /usr/share/locale/ru/LC_MESSAGES
+d /usr/share/locale/sr
+d /usr/share/locale/sr/LC_MESSAGES
+d /usr/share/locale/sv
+d /usr/share/locale/sv/LC_MESSAGES
+d /usr/share/locale/uk
+d /usr/share/locale/uk/LC_MESSAGES
+d /usr/share/locale/vi
+d /usr/share/locale/vi/LC_MESSAGES
+d /usr/share/locale/zh_CN
+d /usr/share/locale/zh_CN/LC_MESSAGES
+d /usr/share/locale/zh_TW
+d /usr/share/locale/zh_TW/LC_MESSAGES
+d /usr/share/man
+d /usr/share/man/man1

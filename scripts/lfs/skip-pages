@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: 0BSD
+# Book pages run-chapter.sh never executes (see apply-deviations.sh).
+chapter07/01-changingowner
+chapter07/02-kernfs
+chapter07/03-chroot
+chapter08/01-pkgmgt

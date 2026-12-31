@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Files and empty directories outside the four package DESTDIR manifests that
+# belong to the removed SysV and udev stack (remove-init.sh, ADR 0003,
+# ADR 0017, ADR 0038).
+#
+# e2fsprogs udev rule, unused once systemd udev is removed:
+/usr/lib/udev/rules.d/64-ext4.rules
+#
+# Empty LFS chapter 7 / chapter 8 directories with no user under runit and
+# curio modprobe (/etc/modprobe.d is kept for curio modprobe):
+d /etc/sysconfig
+d /etc/depmod.d

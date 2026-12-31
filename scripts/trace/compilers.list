@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Compiler drivers.  GCC finds its helper programs relative to the real
+# location of its own binary, so these cannot be moved: wrap them in PATH
+# mode only (mkwrappers.sh -t compilers.list DIR) and put DIR first in $PATH.
+cc
+gcc
+c++
+g++
+cpp

@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: 0BSD
+# Accepted differences between curio and the GNU programs: "TOOL LABEL" per line.
+# compat.py reports a case that differs and is listed here as ACCEPTED.
+#
+# The version line is curio's by decision (the "(is not GNU ...)" text is what
+# configure scripts look for).
+cp version
+env version
+expr version
+ls version
+ps version
+sed version
+top V
+# Two runs compare the PID of two different processes.
+top b-o-sort-pid
+ps args-self
+# These count every "sleep" of the container, including ones that earlier cases
+# left behind.
+pgrep c
+pgrep d
+pgrep count-long
+# Phase 3 open items
+# usage text after an error is curio's own wording; the cases compare GNU's whole block or count its lines
+pkill v-invert-nomatch   # 2>&1 puts the usage text on stdout: curio's own usage, not GNU's block
+ps t-tty                 # counts the lines of the error and usage text: GNU 10, curio 4
+# bash -c 'exec -a NAME sleep' starts the multicall binary under a name that is not an applet
+pgrep truncation-15
+# GNU rev fails with an error on a byte above 127 in the C locale (a failing fgetwc); curio
+# reverses bytes there and does not copy the failure
+rev utf8

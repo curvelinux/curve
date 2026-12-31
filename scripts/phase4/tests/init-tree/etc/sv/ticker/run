@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+exec 2>&1
+n=0
+while :; do n=$((n+1)); echo "tick $n"; sleep 1; done

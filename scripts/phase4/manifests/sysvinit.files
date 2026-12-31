@@ -1,0 +1,68 @@
+/sbin/bootlogd
+/sbin/fstab-decode
+/sbin/halt
+/sbin/init
+/sbin/killall5
+/sbin/poweroff
+/sbin/reboot
+/sbin/runlevel
+/sbin/shutdown
+/sbin/telinit
+/usr/include/initreq.h
+/usr/share/man/man5/initctl.5
+/usr/share/man/man5/initscript.5
+/usr/share/man/man5/inittab.5
+/usr/share/man/man8/bootlogd.8
+/usr/share/man/man8/fstab-decode.8
+/usr/share/man/man8/halt.8
+/usr/share/man/man8/init.8
+/usr/share/man/man8/killall5.8
+/usr/share/man/man8/poweroff.8
+/usr/share/man/man8/reboot.8
+/usr/share/man/man8/runlevel.8
+/usr/share/man/man8/shutdown.8
+/usr/share/man/man8/telinit.8
+d /bin
+d /etc
+d /etc/inittab.d
+d /sbin
+d /usr
+d /usr/bin
+d /usr/include
+d /usr/share
+d /usr/share/man
+d /usr/share/man/de
+d /usr/share/man/de/man1
+d /usr/share/man/de/man5
+d /usr/share/man/de/man8
+d /usr/share/man/es
+d /usr/share/man/es/man1
+d /usr/share/man/es/man5
+d /usr/share/man/es/man8
+d /usr/share/man/fi
+d /usr/share/man/fi/man1
+d /usr/share/man/fi/man5
+d /usr/share/man/fi/man8
+d /usr/share/man/fr
+d /usr/share/man/fr/man1
+d /usr/share/man/fr/man5
+d /usr/share/man/fr/man8
+d /usr/share/man/hu
+d /usr/share/man/hu/man1
+d /usr/share/man/hu/man5
+d /usr/share/man/hu/man8
+d /usr/share/man/id
+d /usr/share/man/id/man1
+d /usr/share/man/id/man5
+d /usr/share/man/id/man8
+d /usr/share/man/man1
+d /usr/share/man/man5
+d /usr/share/man/man8
+d /usr/share/man/pl
+d /usr/share/man/pl/man1
+d /usr/share/man/pl/man5
+d /usr/share/man/pl/man8
+d /usr/share/man/pt
+d /usr/share/man/pt/man1
+d /usr/share/man/pt/man5
+d /usr/share/man/pt/man8

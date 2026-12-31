@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Kernel build container on Phase 5 (ADR 0021, ADR 0023, ADR 0024, ADR 0043).
+# Inherits self-hosted Clang/LLD/LLVM 23.1.7, byacc, om4, permissive flex,
+# samurai and elftoolchain libelf from localhost/curve/base:phase5 (with no GCC
+# and no GNU binutils), adding only the kernel-build-isolated tools:
+#   - GNU make 4.4.1 at /opt/curve/kernel-build/bin/make (ADR 0023, ADR 0024)
+#   - kmod 34.2 depmod at /opt/curve/kernel-build/bin/depmod (ADR 0023)
+#   - 0BSD bison front end over /usr/bin/byacc
+#   - 0BSD single-purpose rsync script for make headers_install (ADR 0021)
+#
+# Never shipped and never a parent of curve/base.  Build context: written by
+# scripts/phase5/kernel-build/make-context.sh.
+
+ARG BASE=localhost/curve/base:phase5
+
+FROM ${BASE} AS build
+COPY src/ /src/
+COPY kbuild/ /kbuild/
+ARG JOBS=8
+RUN JOBS=${JOBS} nice -n 19 sh /kbuild/build-tools.sh
+
+FROM ${BASE}
+COPY kbuild/remove-prohibited.sh /kbuild/
+RUN sh /kbuild/remove-prohibited.sh && rm -rf /kbuild
+COPY --from=build /stage/ /
+RUN ldconfig
+ENV PATH=/opt/curve/kernel-build/bin:/opt/curve/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin

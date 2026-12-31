@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Text files outside the Python test suite that name /bin/bash or
+# /usr/bin/bash and are not changed by the removal of bash.  check-removal.sh
+# reports them and does not count them as failures.
+#
+# Documentation of automake (INSTALL: an example of a configure command):
+/usr/share/automake-1.18/INSTALL
+# A script of dejagnu (GNU DejaGnu, GPL; not read).  The package is an open
+# scope item; whether the name is used at run time has to be looked at when
+# dejagnu is replaced or removed.
+/usr/bin/dejagnu

@@ -1,0 +1,45 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+#
+# /etc/runit/3: system shutdown and reboot stage (ADR 0003, ADR 0038).
+exec 2>&1
+PATH=/opt/curve/bin:/usr/bin:/usr/sbin
+export PATH
+
+echo "runit[3]: shutting down"
+
+in_container=0
+if [ -e /run/.containerenv ] || [ ! -w /sys ]; then
+	in_container=1
+fi
+
+if [ "$in_container" = 0 ] && [ -r /dev/urandom ]; then
+	if mkdir -p /var/lib/runit 2>/dev/null; then
+		(umask 077 && dd if=/dev/urandom of=/var/lib/runit/random-seed bs=512 count=1 2>/dev/null) || :
+	fi
+fi
+
+set -- /var/service/*
+if [ -e "$1" ] || [ -L "$1" ]; then
+	sv -w 14 force-stop "$@" >/dev/null 2>&1 || :
+	sv exit "$@" >/dev/null 2>&1 || :
+fi
+
+if [ "$in_container" = 0 ]; then
+	if command -v killall5 >/dev/null 2>&1; then
+		killall5 -s TERM 2>/dev/null || :
+		sleep 2
+		killall5 -s KILL 2>/dev/null || :
+		sleep 1
+	fi
+
+	sync
+	if command -v swapoff >/dev/null 2>&1; then
+		swapoff -a 2>/dev/null || :
+	fi
+	umount -a -r -d -t noproc,nosysfs,nodevtmpfs,notmpfs 2>/dev/null || :
+	mount -o remount,ro / 2>/dev/null || :
+	sync
+fi
+
+exit 0

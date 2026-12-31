@@ -1,0 +1,4 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+echo "crasher started $(date +%s)" >> /run/crasher.log
+exit 1

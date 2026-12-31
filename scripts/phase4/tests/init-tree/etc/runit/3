@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+# Test fixture of scripts/phase4/run-init.sh; not the init scripts of Curve.
+# Stage 3 (test tree): stop services, record the fact.
+echo "stage3 start $(date +%s)" >> /run/runit/stage3.log
+sv -w 5 force-stop /etc/service/* 2>/dev/null
+echo "stage3 done" >> /run/runit/stage3.log

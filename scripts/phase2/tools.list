@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Command names wrapped by mkwrappers.sh during the Phase 2 stress builds, in
+# addition to scripts/phase1/tools.list: the Phase 2 tools, the GNU tools they
+# replace, and the GNU tools that have no replacement.  Names that are missing
+# in the image are skipped, so the same list serves the baseline, shadow and
+# removal passes.
+
+# tar and cpio
+tar
+bsdtar
+bsdcpio
+bsdcat
+bsdunzip
+rmt
+cpio
+unzip
+
+# gzip and the scripts around it
+gzip
+gunzip
+zcat
+gzcat
+uncompress
+zgrep
+zegrep
+zfgrep
+zdiff
+zcmp
+zless
+zmore
+znew
+zforce
+gzexe
+
+# bzip2 and xz, and the script names that used to be GNU scripts
+bzip2
+bunzip2
+bzcat
+bzip2recover
+bzdiff
+bzcmp
+bzgrep
+bzegrep
+bzfgrep
+bzmore
+bzless
+xz
+unxz
+xzcat
+lzma
+unlzma
+lzcat
+xzdec
+lzmadec
+lzmainfo
+xzdiff
+xzcmp
+xzgrep
+xzegrep
+xzfgrep
+xzmore
+xzless
+lzdiff
+lzcmp
+lzgrep
+lzegrep
+lzfgrep
+lzmore
+lzless
+
+# zstd, lz4
+zstd
+unzstd
+zstdcat
+lz4
+
+# diffutils and patch
+diff
+diff3
+sdiff
+cmp
+patch

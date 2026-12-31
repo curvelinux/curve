@@ -1,0 +1,186 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Option data for summarize.sh.
+#
+#   posix TOOL OPTION...   options specified by POSIX.1-2024 for TOOL.  Any
+#                          option of a listed tool that is absent here is an
+#                          extension; tools with no "posix" line (tar, gzip,
+#                          install, stat, ...) are not specified by POSIX.
+#   arg TOOL LETTERS       short options of TOOL that take an argument; the
+#                          rest of a cluster after one of them is its value
+#   word TOOL...           tools whose single-dash options are whole words
+#                          (find -name, ld -soname), not letter clusters
+#   nopt TOOL...           tools whose arguments are all operands (printf, expr);
+#                          printf format directives are still recorded
+#   old TOOL...            tools that accept a leading option cluster without
+#                          a dash (tar xzf, ar rcs)
+#
+# The posix lines were extracted from the OPTIONS sections of the
+# POSIX.1-2024 utility pages (Open Group Base Specifications, Issue 8).
+
+posix ar -a -b -c -C -d -i -m -p -q -r -s -t -T -u -v -x
+posix awk -F -f -v
+posix gawk -F -f -v
+posix nawk -F -f -v
+posix mawk -F -f -v
+posix basename
+posix bc -l
+posix c17 -B -c -D -E -G -g -I -L -l -O -o -s -R -U
+posix cat -u
+posix cd -e -L -P
+posix chgrp -h -H -L -P -R
+posix chmod -R
+posix chown -h -H -L -P -R
+posix cksum
+posix cmp -l -s
+posix comm -1 -2 -3
+posix compress
+posix cp -f -H -i -L -P -p -R
+posix ctags -a -f -x
+posix cut -b -c -d -f -n -s
+posix date -u
+posix dd
+posix diff -b -c -C -e -f -r -u -U
+posix dirname
+posix echo
+posix env -i
+posix expand -t
+posix expr
+posix false
+posix file -d -h -i -M -m
+posix find -H -L -a -atime -ctime -depth -exec -group -iname -links -mount -mtime -name -newer -nogroup -nouser -o -ok -path -perm -print -print0 -prune -size -type -user -xdev
+posix fold -b -s -w
+posix getconf -v
+posix getopts
+posix grep -E -F -c -e -f -i -l -n -q -s -v -x
+posix head -c -n
+posix id -G -g -n -r -u
+posix join -a -e -o -t -v -1 -2
+posix kill -l -s
+posix lex -n -t -v
+posix ln -f -L -P -s
+posix locale -a -c -k -m
+posix logname
+posix ls -A -C -F -H -L -R -S -a -c -d -f -g -i -k -l -m -n -o -p -q -r -s -t -u -x -1
+posix m4 -s -D -U
+posix make -e -f -i -j -k -n -p -q -r -S -s -t
+posix mkdir -m -p
+posix mkfifo -m
+posix mv -f -i
+posix nice -n
+posix nm -A -e -f -g -o -P -t -u -v -x
+posix od -A -b -c -d -j -N -o -s -t -v -x
+posix paste -d -s
+posix patch -b -c -d -D -e -i -l -n -N -o -p -R -r -u
+posix pax -r -w -a -b -c -d -f -H -i -k -l -L -n -o -p -s -t -u -v -x -X
+posix printf
+posix pwd -L -P
+posix readlink -n
+posix realpath -E -e
+posix rm -d -f -i -R -r -v
+posix rmdir -p
+posix sed -E -e -f -n
+posix sh -c -i -s -a -b -C -e -f -h -m -n -u -v -x -o
+posix sleep
+posix sort -c -C -m -o -u -d -f -i -n -r -b -t -k
+posix split -a -b -l
+posix strings -a -n -t
+posix strip
+posix tail -c -f -n -r
+posix tee -a -i
+posix test -b -c -d -e -f -g -h -L -n -p -r -S -s -t -u -w -x -z
+posix timeout -f -k -p -s
+posix touch -a -c -d -m -r -t
+posix tput -T
+posix tr -c -C -d -s
+posix true
+posix tsort -w
+posix tty
+posix uname -a -m -n -r -s -v
+posix uncompress
+posix unexpand -a -t
+posix uniq -c -d -f -s -u
+posix wc -c -l -m -w
+posix xargs -E -I -L -n -p -r -s -t -x -0
+posix yacc -b -d -l -p -t -v
+posix zcat
+
+arg sed e f l i
+arg grep e f m A B C d D
+arg egrep e f m A B C d D
+arg fgrep e f m A B C d D
+arg awk F f v e i l
+arg gawk F f v e i l
+arg xargs a E I i L l n P s d
+arg tar C f T X I b H V F L N
+arg bsdtar C f T X I b H V F L N s
+arg gzip S
+arg xz T M
+arg zstd T M
+arg install m o g t S
+arg cp t S
+arg mv t S
+arg ln t S
+arg mkdir m
+arg touch d r t
+arg head n c
+arg tail n c s
+arg sort k t o S T
+arg uniq f s w
+arg cut b c d f
+arg date d r f s I
+arg stat c
+arg basename s
+arg mktemp p
+arg env u C S
+arg diff x U C I L F D S
+arg cmp i n
+arg patch p i d o r F D B V z g
+arg m4 D U I d
+arg make C f I j l o W E
+arg gmake C f I j l o W E
+arg sh o O
+arg bash o O
+arg file m f e P
+arg objcopy O I R j K N B b F G L W
+arg strip R K N o
+arg nm t f
+arg objdump j M
+arg perl e I M
+arg python3 c m W X
+arg bison o b p S
+arg flex o S
+arg dd
+arg od A j N t w
+arg chmod
+arg readlink
+arg openssl
+arg ar
+arg nproc
+arg ls I w T
+arg cat
+arg tr
+arg wc
+arg split a b l n
+arg ldconfig C f r
+arg depmod b C E F
+arg kmod
+arg timeout k s
+arg tee
+arg install-info
+word find
+word ld
+word ld.bfd
+word as
+word cc
+word gcc
+word c++
+word g++
+word cpp
+word pkg-config
+word pkgconf
+nopt printf expr
+old tar
+old bsdtar
+old ar
+

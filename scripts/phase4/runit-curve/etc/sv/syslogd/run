@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+exec 2>&1
+mkdir -p /var/log
+exec /opt/curve/bin/syslogd -n -f /etc/syslog.conf

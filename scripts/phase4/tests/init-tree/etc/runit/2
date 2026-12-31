@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+# Test fixture of scripts/phase4/run-init.sh; not the init scripts of Curve.
+# Stage 2 (test tree): supervise every service in /etc/service.
+for d in ticker crasher logd dropper; do ln -sfn /etc/sv/$d /etc/service/$d; done
+exec runsvdir -P /etc/service 'log: ...........................................................................................................................................................'

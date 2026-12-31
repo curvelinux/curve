@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# ADR 0023: accept a NULL extended-index data pointer in gelf_update_symshndx
+# when updating a symbol in an object without SHT_SYMTAB_SHNDX, matching what
+# Linux objtool passes.
+--- a/libelf/gelf_symshndx.c
++++ b/libelf/gelf_symshndx.c
+@@ -112,7 +112,11 @@
+ 	if (gelf_update_sym(d, ndx, gs) == 0)
+ 		return (0);
+ 
+-	if (lid == NULL || (scn = lid->d_scn) == NULL ||
++	/* No SHT_SYMTAB_SHNDX table: only the symbol is updated. */
++	if (lid == NULL)
++		return (1);
++
++	if ((scn = lid->d_scn) == NULL ||
+ 	    (e = scn->s_elf) == NULL || (e != ld->d_scn->s_elf)) {
+ 		LIBELF_SET_ERROR(ARGUMENT, 0);
+ 		return (0);

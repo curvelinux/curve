@@ -1,0 +1,3 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+echo "crasher finish status=$1" >> /run/crasher.log

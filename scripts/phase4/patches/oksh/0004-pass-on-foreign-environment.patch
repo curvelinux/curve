@@ -1,0 +1,87 @@
+SPDX-License-Identifier: CC-PDDC
+
+This patch changes oksh 7.9. The files it changes (main.c, sh.h, var.c) are in
+the public domain (see LEGAL in the oksh tree). The patch is dedicated to the
+public domain on the same terms. Apply with "patch -p1" in the top directory of
+the oksh-7.9 sources, after 0003.
+
+Pass on environment entries whose names are not valid variable names
+
+oksh imports the environment as shell variables and builds the environment of
+each program it starts from the exported variables. An entry whose name is not
+a shell variable name (a-b, a.b, or a name with bytes above 127: container
+runtimes and Java launchers set such names) is dropped at start-up, so a
+program started through a "#!/bin/sh" script or "sh -c" no longer sees it.
+bash passes such entries on unchanged.
+
+This matters for programs that start through a shell wrapper: the logging
+wrappers of the Phase 4 verification (scripts/trace/mkwrappers.sh), which are
+meant to leave the environment of the program unchanged, dropped the variable
+that Perl's op/magic.t (tests 187 and 190: an environment key with a UTF-8
+name) sets before it runs "env".
+
+With this change, an entry of the start-up environment that typeset() refuses
+(the name is not valid) and that has an "=" is kept in a list, and makenv()
+appends the list to the environment of every program started. Variables cannot
+be set, changed or unset by those names in the shell, so the list does not
+change.
+--- a/main.c
++++ b/main.c
+@@ -276,7 +276,8 @@
+ 	/* import environment */
+ 	if (environ != NULL)
+ 		for (wp = environ; *wp != NULL; wp++)
+-			typeset(*wp, IMPORT|EXPORT, 0, 0, 0);
++			if (typeset(*wp, IMPORT|EXPORT, 0, 0, 0) == NULL)
++				keep_foreign_env(*wp);
+ 
+ 	kshpid = procpid = getpid();
+ 	typeset(initifs, 0, 0, 0, 0);	/* for security */
+--- a/sh.h
++++ b/sh.h
+@@ -598,6 +598,7 @@
+ int	is_wdvarname(const char *, int);
+ int	is_wdvarassign(const char *);
+ char **	makenv(void);
++void	keep_foreign_env(const char *);
+ void	change_random(void);
+ int	array_ref_len(const char *);
+ char *	arrayname(const char *);
+--- a/var.c
++++ b/var.c
+@@ -851,6 +851,25 @@
+ /*
+  * Make the exported environment from the exported names in the dictionary.
+  */
++/* Entries of the environment that are not valid variable names (a-b, a.b, a
++ * name with bytes above 127): the shell cannot hold them as variables and
++ * passes them on to the programs it starts, as bash does.
++ */
++static XPtrV foreign_env;
++static int foreign_env_init;
++
++void
++keep_foreign_env(const char *s)
++{
++	if (strchr(s, '=') == NULL)
++		return;
++	if (!foreign_env_init) {
++		XPinit(foreign_env, 8);
++		foreign_env_init = 1;
++	}
++	XPput(foreign_env, str_save(s, APERM));
++}
++
+ char **
+ makenv(void)
+ {
+@@ -884,6 +903,9 @@
+ 				}
+ 				XPput(env, vp->val.s);
+ 			}
++	if (foreign_env_init)
++		for (i = 0; i < XPsize(foreign_env); i++)
++			XPput(env, (char *) XPptrv(foreign_env)[i]);
+ 	XPput(env, NULL);
+ 	return (char **) XPclose(env);
+ }

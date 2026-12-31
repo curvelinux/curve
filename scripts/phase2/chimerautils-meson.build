@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Replaces chimerautils' top-level meson.build so that only the
+# programs Curve needs in Phase 2 are built (diff, diff3, sdiff, cmp, patch,
+# gzip and the z* scripts) and the other tools' dependencies (libacl, libxo,
+# libedit, ncurses, PAM, flex, yacc) are not required.  It sets the variables
+# that the subdirectories' meson.build files expect.
+project(
+    'chimerautils-subset',
+    ['c'],
+    version: '15.1.2',
+    default_options: ['c_std=c99', 'warning_level=2', 'buildtype=plain'],
+    license: 'BSD-3-Clause',
+    meson_version: '>=0.61'
+)
+
+bindir = get_option('bindir')
+sbindir = get_option('sbindir')
+man1dir = join_paths(get_option('mandir'), 'man1')
+man5dir = join_paths(get_option('mandir'), 'man5')
+man8dir = join_paths(get_option('mandir'), 'man8')
+tiny = get_option('tiny')
+
+cc = meson.get_compiler('c')
+add_global_arguments(['-Wno-unused-result'], language: ['c'])
+add_project_arguments('-D_GNU_SOURCE', '-D_FILE_OFFSET_BITS=64',
+                      '-D_CHIMERAUTILS_BUILD', '-Dlint', language: ['c'])
+
+diff_incdefs = []
+if cc.has_header('stdckdint.h')
+    diff_incdefs += ['-DHAVE_STDCKDINT_H']
+endif
+# Use the C library's strftime instead of the compat copy, whose BSD-4.3-Tahoe
+# licence has an acknowledgement clause.
+diff_incdefs += ['-Dstrftime_bsd=strftime']
+chimera_realpath = get_option('chimera_realpath')
+libm = cc.find_library('m', required: true)
+zlib = dependency('zlib', required: true)
+bzip2 = cc.find_library('bz2', required: true)
+lzma = dependency('liblzma', required: true)
+zstd = dependency('libzstd', required: true)
+libpthread = dependency('threads')
+pam_misc = dependency('pam_misc', required: false)
+cinc = include_directories('src.freebsd/include')
+
+subdir('include')
+subdir('src.freebsd/compat')
+subdir('src.freebsd/util')
+subdir('src.freebsd/diffutils')
+subdir('src.freebsd/patch')
+subdir('src.freebsd/gzip')

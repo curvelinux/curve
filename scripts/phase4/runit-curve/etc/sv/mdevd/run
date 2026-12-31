@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: 0BSD
+exec 2>&1
+mkdir -p /run/runit
+rm -f /run/runit/mdevd.ready
+exec /usr/bin/mdevd -C -v 2 -O 4 -D 3 -f /etc/mdev.conf 3>/run/runit/mdevd.ready

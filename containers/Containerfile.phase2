@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Phase 2: tar, gzip, diffutils and patch are replaced by bsdtar (libarchive)
+# and the FreeBSD-derived diff, diff3, sdiff, cmp, patch and gzip tools; xz and
+# bzip2 stay, without their GPL helper scripts.  Build context: the directory
+# written by scripts/phase2/make-context.sh.  Driver:
+# scripts/phase2/build-images.sh.
+#
+#   --target shadow    localhost/curve/base:phase2-shadow
+#                      Phase 2 tools first in PATH, GNU tools still installed
+#   (default)          localhost/curve/base:phase2
+#                      GNU tar, gzip, diffutils, patch and the xz and bzip2
+#                      scripts removed
+
+ARG BASE=localhost/curve/base:phase1
+
+# Compile the tools; nothing from this stage except /stage is kept.
+FROM ${BASE} AS build
+COPY src/ /src/
+COPY phase2/build-tools.sh phase2/chimerautils-meson.build /phase2/
+COPY phase2/patches/ /phase2/patches/
+ARG JOBS=8
+RUN JOBS=${JOBS} nice -n 19 sh /phase2/build-tools.sh
+
+# Shadow pass image.
+FROM ${BASE} AS shadow
+COPY --from=build /stage/ /
+ENV PATH=/opt/curve/bin:/usr/bin:/usr/sbin
+# Pick up the new libarchive and index the man pages for apropos and whatis.
+RUN ldconfig && makewhatis /usr/share/man /opt/curve/share/man
+
+# Removal pass image.
+FROM shadow AS removal
+COPY phase2/remove-gnu.sh /phase2/remove-gnu.sh
+COPY phase2/manifests/ /phase2/manifests/
+RUN sh /phase2/remove-gnu.sh && rm -rf /phase2

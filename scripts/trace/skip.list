@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: 0BSD
+#
+# Names never wrapped in discovery mode (mkwrappers.sh -a): compiler
+# drivers (they locate their helpers relative to their own binary, see
+# compilers.list), interpreters that locate their libraries the same way,
+# and the dynamic loader.
+cc
+gcc
+c++
+g++
+cpp
+gcc-ar
+gcc-nm
+gcc-ranlib
+x86_64-pc-linux-gnu-gcc
+x86_64-pc-linux-gnu-g++
+x86_64-pc-linux-gnu-c++
+x86_64-pc-linux-gnu-gcc-15.2.0
+x86_64-pc-linux-gnu-gcc-ar
+x86_64-pc-linux-gnu-gcc-nm
+x86_64-pc-linux-gnu-gcc-ranlib
+gcov
+gcov-dump
+gcov-tool
+lto-dump
+perl
+python3
+python3.13
+ld.so
+ldd
+sudo
+su
+mount
+umount
